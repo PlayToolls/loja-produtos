@@ -1,142 +1,2221 @@
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; } :root { --bg: #0f172a; --card: #1e293b; --card-hover: #334155; --text: #f1f5f9; --muted: #94a3b8; --accent: #22c55e; --accent-dark: #16a34a; --purple: #8b5cf6; --pink: #ec4899; --blue: #3b82f6; } body { font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%); background-attachment: fixed; color: var(--text); min-height: 100vh; min-height: 100dvh; padding: 24px 16px 50px; -webkit-font-smoothing: antialiased; } .wrap { max-width: 860px; margin: 0 auto; } /* Header */ header { text-align: center; margin-bottom: 32px; } header .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(34, 197, 94, 0.15); color: #4ade80; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 50px; margin-bottom: 14px; letter-spacing: 0.3px; } /* Título 3D Colorido */ header h1 { position: relative; font-size: clamp(28px, 6.4vw, 46px); font-weight: 900; letter-spacing: -1.2px; line-height: 1.15; margin-bottom: 12px; background-image: linear-gradient(180deg, #ffffff 0%, #c8f7ff 14%, #43e8e0 30%, #38a4ff 50%, #8f6bff 70%, #e05cff 88%, #ff9bf2 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 3px 0 #1e40af) drop-shadow(0 6px 0 #312e81) drop-shadow(0 9px 1px rgba(0, 0, 0, 0.35)) drop-shadow(0 16px 20px rgba(15, 23, 42, 0.55)) drop-shadow(0 0 30px rgba(139, 92, 246, 0.35)); } /* Brilho que passeia pelo título */ header h1::after { content: attr(data-text); position: absolute; left: 0; right: 0; top: 0; pointer-events: none; background-image: linear-gradient(115deg, rgba(255,255,255,0) 32%, rgba(255,255,255,0.85) 47%, rgba(255,255,255,0) 62%); background-size: 260% 100%; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: titleShine 5s ease-in-out infinite; } @keyframes titleShine { 0%, 100% { background-position: 190% 0; } 50% { background-position: -90% 0; } } @supports not ((-webkit-background-clip: text) or (background-clip: text)) { header h1 { color: #ffffff; -webkit-text-fill-color: #ffffff; text-shadow: 0 2px 0 #1e3a8a, 0 4px 0 #312e81, 0 12px 16px rgba(0, 0, 0, 0.6); } header h1::after { display: none; } } header p { margin-top: 8px; color: var(--muted); font-size: 15px; } /* Products grid */ .products { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } .product { background: var(--card); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s; display: flex; flex-direction: column; min-width: 0; } .product:hover { transform: translateY(-6px); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7); } /* Área da Imagem 3D */ .product-visual { height: 180px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; perspective: 1000px; } /* Fundos Coloridos e Iluminação (Glow) */ .product-visual.chess { background: radial-gradient(circle at 50% 120%, #1e3a8a 0%, #0f172a 80%); } .product-visual.chess::before { content: ""; position: absolute; width: 150px; height: 150px; background: #3b82f6; border-radius: 50%; filter: blur(50px); opacity: 0.4; z-index: 0; bottom: -20px; } .product-visual.calc { background: radial-gradient(circle at 50% 120%, #6d28d9 0%, #1e1b4b 80%); } .product-visual.calc::before { content: ""; position: absolute; width: 150px; height: 150px; background: #f59e0b; border-radius: 50%; filter: blur(50px); opacity: 0.5; z-index: 0; bottom: -20px; } /* ========================================= TABULEIRO DE XADREZ 3D (CSS + Icons8) ========================================= */ .chess-scene { position: relative; width: 170px; height: 170px; perspective: 600px; display: flex; align-items: center; justify-content: center; z-index: 1; } /* Sombra de contato no chão, debaixo do tabuleiro */ .chess-scene::after { content: ""; position: absolute; bottom: 6px; left: 50%; width: 185px; height: 40px; transform: translateX(-50%); background: radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 70%); filter: blur(4px); z-index: 0; } .chess-board { position: absolute; top: 20px; left: 20px; width: 130px; height: 130px; background: repeating-conic-gradient(#f0d9b5 0% 25%, #b58863 0% 50%) 50% / 32.5px 32.5px; transform: rotateX(50deg) rotateZ(-20deg); transform-style: preserve-3d; border-radius: 6px; border: 6px solid #5d4037; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25), inset 0 0 18px rgba(0,0,0,0.35); z-index: 1; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); } /* Espessura 3D real: corpo de madeira abaixo da superfície */ .chess-board::before { content: ""; position: absolute; inset: -6px; background: linear-gradient(180deg, #6d4c41 0%, #4e342e 45%, #2d1a12 100%); border-radius: 6px; transform: translateZ(-16px); box-shadow: 0 45px 45px rgba(0,0,0,0.65); } /* Brilho de luz varrendo as casas */ .chess-board::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.08) 30%, rgba(255,255,255,0) 55%); border-radius: 2px; pointer-events: none; } /* O tabuleiro levanta suavemente ao passar o mouse */ .product:hover .chess-board { transform: rotateX(52deg) rotateZ(-20deg) translateZ(6px); } .piece { position: absolute; filter: drop-shadow(0 15px 10px rgba(0,0,0,0.7)); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); } /* Posicionamento das peças sobre o tabuleiro */ .p-knight { width: 65px; bottom: 25px; left: 0px; z-index: 3; } .p-pawn1 { width: 45px; bottom: 0px; left: 85px; z-index: 2; } .p-rook { width: 55px; bottom: 55px; right: 0px; z-index: 4; } .p-queen { width: 60px; bottom: 10px; right: 40px; z-index: 5; } /* Efeito Hover do Xadrez */ .product:hover .p-knight { transform: translateY(-10px) scale(1.1) rotate(-5deg); } .product:hover .p-pawn1 { transform: translateY(-5px) scale(1.1) rotate(5deg); } .product:hover .p-rook { transform: translateY(-12px) scale(1.1) rotate(10deg); } .product:hover .p-queen { transform: translateY(-8px) scale(1.1) rotate(-5deg); } /* ========================================= CALCULADORA + DINHEIRO 3D ========================================= */ .img-calc-group { display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; height: 100%; } .img-calculator { width: 110px; height: 110px; object-fit: contain; transform: translateX(15px) scale(1.1); z-index: 2; filter: drop-shadow(0 15px 15px rgba(0,0,0,0.6)); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); } .img-money { width: 95px; height: 95px; object-fit: contain; transform: translateX(-15px) translateY(10px); z-index: 1; filter: drop-shadow(0 15px 15px rgba(0,0,0,0.6)); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); } .product:hover .img-calculator { transform: translateX(25px) scale(1.2) rotate(-5deg); filter: drop-shadow(0 25px 25px rgba(0,0,0,0.8)); } .product:hover .img-money { transform: translateX(-25px) translateY(5px) scale(1.15) rotate(10deg); filter: drop-shadow(0 25px 25px rgba(0,0,0,0.8)); } .product-body { padding: 18px 18px 20px; display: flex; flex-direction: column; flex: 1; background: var(--card); position: relative; z-index: 2; } .product-tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; } .product h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 6px; } .product .desc { font-size: 13px; color: var(--muted); line-height: 1.45; margin-bottom: 16px; flex: 1; } /* CORREÇÃO DO LAYOUT DO FOOTER */ .product-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; /* Aumentado levemente para dar respiro */ flex-wrap: nowrap; margin-top: auto; /* Garante que o footer fique sempre no final do card */ } .price { font-size: 20px; font-weight: 800; color: #4ade80; letter-spacing: -0.4px; white-space: nowrap; flex-shrink: 0; } .price span { font-size: 13px; font-weight: 600; color: var(--muted); } /* Botões 3D Profissionais por Produto */ .btn-buy-3d { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 12px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.28); font-size: 13px; font-weight: 800; letter-spacing: -0.2px; cursor: pointer; white-space: nowrap; overflow: hidden; flex: 1; /* Ocupa todo o espaço restante */ /* max-width: 165px; REMOVIDO PARA ESTICAR ATÉ PERTO DO PREÇO */ transform: translateY(0); transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease; } /* Reflexo brilhante superior 3D */ .btn-buy-3d::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 48%; background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 100%); pointer-events: none; } .btn-buy-3d .icon-3d { width: 20px; height: 20px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); transition: transform 0.18s ease; } .btn-buy-3d:hover .icon-3d { transform: scale(1.12) rotate(-4deg); } /* Estilo 3D Xadrez (Esmeralda / Turquesa) */ .btn-chess-3d { background: linear-gradient(180deg, #34d399 0%, #10b981 55%, #059669 100%); color: #032218; box-shadow: 0 5px 0 #047857, 0 10px 18px -4px rgba(16, 185, 129, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.6); } .btn-chess-3d:hover { filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 7px 0 #047857, 0 14px 22px -4px rgba(16, 185, 129, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.7); } .btn-chess-3d:active { transform: translateY(4px); box-shadow: 0 1px 0 #047857, 0 3px 8px rgba(16, 185, 129, 0.3), inset 0 2px 4px rgba(0, 0, 0, 0.25); } /* Estilo 3D Calculadora (Ouro / Âmbar / Verde-Lima) */ .btn-calc-3d { background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #d97706 100%); color: #271300; box-shadow: 0 5px 0 #b45309, 0 10px 18px -4px rgba(245, 158, 11, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.65); } .btn-calc-3d:hover { filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 7px 0 #b45309, 0 14px 22px -4px rgba(245, 158, 11, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.75); } .btn-calc-3d:active { transform: translateY(4px); box-shadow: 0 1px 0 #b45309, 0 3px 8px rgba(245, 158, 11, 0.3), inset 0 2px 4px rgba(0, 0, 0, 0.25); } /* ========================================= TABULEIRO DE DAMAS 3D (100% CSS) ========================================= */ .product-visual.checkers { background: radial-gradient(circle at 50% 120%, #7f1d1d 0%, #1c0a0a 80%); } .product-visual.checkers::before { content: ""; position: absolute; width: 150px; height: 150px; background: #ef4444; border-radius: 50%; filter: blur(50px); opacity: 0.35; z-index: 0; bottom: -20px; } .checkers-scene { position: relative; width: 170px; height: 170px; perspective: 600px; display: flex; align-items: center; justify-content: center; z-index: 1; } .checkers-scene::after { content: ""; position: absolute; bottom: 6px; left: 50%; width: 185px; height: 40px; transform: translateX(-50%); background: radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 70%); filter: blur(4px); z-index: 0; } .checkers-board { position: absolute; top: 20px; left: 20px; width: 130px; height: 130px; background: repeating-conic-gradient(#e7c9a9 0% 25%, #991b1b 0% 50%) 50% / 32.5px 32.5px; transform: rotateX(50deg) rotateZ(-20deg); transform-style: preserve-3d; border-radius: 6px; border: 6px solid #450a0a; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25), inset 0 0 18px rgba(0,0,0,0.35); z-index: 1; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); } .checkers-board::before { content: ""; position: absolute; inset: -6px; background: linear-gradient(180deg, #7f1d1d 0%, #450a0a 45%, #200505 100%); border-radius: 6px; transform: translateZ(-16px); box-shadow: 0 45px 45px rgba(0,0,0,0.65); } .checkers-board::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.08) 30%, rgba(255,255,255,0) 55%); border-radius: 2px; pointer-events: none; } .product:hover .checkers-board { transform: rotateX(52deg) rotateZ(-20deg) translateZ(6px); } /* Peças de dama em CSS 3D (discos com brilho) */ .dp { position: absolute; width: 26px; height: 26px; border-radius: 50%; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); } .dp::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.85), rgba(255,255,255,0) 60%); } .dp-red { background: radial-gradient(circle at 35% 30%, #fca5a5, #dc2626 55%, #7f1d1d); box-shadow: 0 4px 6px rgba(0,0,0,0.5); } .dp-dark { background: radial-gradient(circle at 35% 30%, #a8a29e, #44403c 55%, #1c1917); box-shadow: 0 4px 6px rgba(0,0,0,0.5); } .dp1 { top: 8px; left: 8px; transform: translateZ(4px); } .dp2 { top: 40px; left: 40px; transform: translateZ(4px); } .dp3 { top: 72px; left: 8px; transform: translateZ(4px); } .dp4 { top: 72px; left: 72px; transform: translateZ(4px); } .product:hover .dp1 { transform: translateZ(22px); } .product:hover .dp2 { transform: translateZ(14px); } .product:hover .dp3 { transform: translateZ(26px); } .product:hover .dp4 { transform: translateZ(12px); } /* ========================================= GRUPO PINTURA 3D (pincel + lápis) ========================================= */ .product-visual.paint { background: radial-gradient(circle at 50% 120%, #a21caf 0%, #1e1b4b 80%); } .product-visual.paint::before { content: ""; position: absolute; width: 150px; height: 150px; background: #f472b6; border-radius: 50%; filter: blur(50px); opacity: 0.4; z-index: 0; bottom: -20px; } .img-paint-group { display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; height: 100%; } .img-brush { width: 110px; height: 110px; object-fit: contain; transform: translateX(15px) scale(1.1); z-index: 2; filter: drop-shadow(0 15px 15px rgba(0,0,0,0.6)); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); } .img-pencil { width: 90px; height: 90px; object-fit: contain; transform: translateX(-15px) translateY(12px); z-index: 1; filter: drop-shadow(0 15px 15px rgba(0,0,0,0.6)); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); } .product:hover .img-brush { transform: translateX(25px) scale(1.2) rotate(-8deg); filter: drop-shadow(0 25px 25px rgba(0,0,0,0.8)); } .product:hover .img-pencil { transform: translateX(-25px) translateY(5px) scale(1.15) rotate(12deg); filter: drop-shadow(0 25px 25px rgba(0,0,0,0.8)); } /* Estilo 3D Pintura (Rosa) */ .btn-paint-3d { background: linear-gradient(180deg, #f9a8d4 0%, #ec4899 55%, #db2777 100%); color: #3b0620; box-shadow: 0 5px 0 #9d174d, 0 10px 18px -4px rgba(236, 72, 153, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.65); } .btn-paint-3d:hover { filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 7px 0 #9d174d, 0 14px 22px -4px rgba(236, 72, 153, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.75); } .btn-paint-3d:active { transform: translateY(4px); box-shadow: 0 1px 0 #9d174d, 0 3px 8px rgba(236, 72, 153, 0.3), inset 0 2px 4px rgba(0, 0, 0, 0.25); } /* ========================================= FIO QUENTE 3D (arame + argola) ========================================= */ .product-visual.hotwire { background: radial-gradient(circle at 50% 120%, #7c2d12 0%, #180a06 80%); } .product-visual.hotwire::before { content: ""; position: absolute; width: 150px; height: 150px; background: #f59e0b; border-radius: 50%; filter: blur(50px); opacity: 0.38; z-index: 0; bottom: -20px; } .hw-scene { position: relative; width: 190px; height: 172px; z-index: 1; perspective: 600px; } /* Placa metálica de base, deitada em perspectiva */ .hw-base { position: absolute; left: 50%; bottom: 0; width: 176px; height: 58px; margin-left: -88px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.09); background: linear-gradient(180deg, #3b4a61 0%, #22303f 45%, #0d1522 100%); box-shadow: 0 26px 26px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2); transform: rotateX(64deg) rotateZ(-4deg); } .hw-base::after { content: ""; position: absolute; inset: 9px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22); } .hw-wire { position: absolute; left: 0; top: 0; width: 190px; height: 160px; overflow: visible; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.55)); transform: rotateX(6deg); } /* Argola de metal passando pelo arame */ .hw-ring { position: absolute; left: 67px; top: 61px; width: 66px; height: 66px; border-radius: 50%; border: 5px solid #f59e0b; transform: rotateX(46deg) rotateZ(-6deg); box-shadow: inset 0 3px 5px rgba(255, 255, 255, 0.7), inset 0 -3px 6px rgba(120, 53, 15, 0.85), 0 10px 14px rgba(0, 0, 0, 0.55), 0 0 16px rgba(250, 204, 21, 0.4); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 4; } .hw-ring::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid rgba(254, 240, 138, 0.4); } /* Faísca de choque encostando no arame */ .hw-spark { position: absolute; left: 58px; top: 57px; width: 44px; height: 44px; border-radius: 50%; z-index: 6; background: radial-gradient(circle, #ffffff 0%, #fffde7 14%, #fde047 32%, rgba(250, 204, 21, 0.5) 52%, rgba(249, 115, 22, 0) 72%); filter: drop-shadow(0 0 12px rgba(250, 204, 21, 1)); animation: hwSpark 1.1s ease-in-out infinite; } .hw-spark::before, .hw-spark::after { content: ""; position: absolute; left: 50%; top: 50%; height: 2px; width: 44px; margin: -1px 0 0 -22px; border-radius: 2px; background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #fffbeb 44%, #ffffff 50%, #fffbeb 56%, rgba(255, 255, 255, 0) 100%); transform: rotate(22deg); } .hw-spark::after { width: 30px; margin-left: -15px; transform: rotate(-44deg); } @keyframes hwSpark { 0%, 100% { transform: scale(0.72) rotate(-8deg); opacity: 0.55; } 50% { transform: scale(1.15) rotate(6deg); opacity: 1; } } .product:hover .hw-ring { transform: rotateX(46deg) rotateZ(-6deg) translateY(-10px) translateZ(14px); } /* ========================================= RALI TRILHA 3D (estrada de terra + carro) ========================================= */ .product-visual.rally { background: radial-gradient(circle at 50% 120%, #78350f 0%, #180d05 80%); } .product-visual.rally::before { content: ""; position: absolute; width: 150px; height: 150px; background: #f59e0b; border-radius: 50%; filter: blur(50px); opacity: 0.32; z-index: 0; bottom: -20px; } .rally-scene { position: relative; width: 100%; min-width: 0; height: 172px; z-index: 1; overflow: hidden; } .rally-art { position: absolute; left: 0; top: 0; width: 100%; max-width: 100%; height: 172px; } .rally-car { position: absolute; left: 50%; bottom: 2px; width: 80px; height: 80px; margin-left: -40px; transform: rotate(-2deg); filter: drop-shadow(0 16px 12px rgba(0, 0, 0, 0.8)); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 4; } .rally-dust { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(253, 230, 138, 0.55) 0%, rgba(180, 83, 9, 0) 70%); filter: blur(4px); z-index: 3; } .rd1 { left: calc(50% - 56px); bottom: 4px; width: 32px; height: 32px; } .rd2 { left: calc(50% - 76px); bottom: 16px; width: 42px; height: 42px; opacity: 0.7; } .rd3 { right: calc(50% - 56px); bottom: 4px; width: 28px; height: 28px; } .rd4 { right: calc(50% - 76px); bottom: 16px; width: 38px; height: 38px; opacity: 0.65; } .rally-shadow { position: absolute; left: 50%; bottom: 4px; width: 104px; height: 20px; margin-left: -52px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 70%); filter: blur(3px); z-index: 3; } .product:hover .rally-car { transform: translateY(-6px) rotate(-4deg) scale(1.06); } /* ========================================= NAVE ESPACIAL 3D (nave + tiros + inimigos) ========================================= */ .product-visual.space { background: radial-gradient(circle at 50% 118%, #1e1b4b 0%, #060814 80%); } .product-visual.space::before { content: ""; position: absolute; width: 150px; height: 150px; background: #6366f1; border-radius: 50%; filter: blur(50px); opacity: 0.38; z-index: 0; bottom: -20px; } .space-stars { position: absolute; inset: 0; z-index: 0; opacity: 0.9; background-image: radial-gradient(1.6px 1.6px at 14% 24%, #e0f2fe 50%, transparent 51%), radial-gradient(1.3px 1.3px at 78% 16%, #bae6fd 50%, transparent 51%), radial-gradient(1.1px 1.1px at 34% 12%, #ffffff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 62% 34%, #c7d2fe 50%, transparent 51%), radial-gradient(1.1px 1.1px at 88% 52%, #e0f2fe 50%, transparent 51%), radial-gradient(1.2px 1.2px at 8% 64%, #ffffff 50%, transparent 51%), radial-gradient(1.4px 1.4px at 48% 74%, #bae6fd 50%, transparent 51%), radial-gradient(1.1px 1.1px at 24% 46%, #c7d2fe 50%, transparent 51%), radial-gradient(1.2px 1.2px at 70% 84%, #ffffff 50%, transparent 51%); } .space-scene { position: relative; width: 190px; height: 172px; z-index: 1; } .space-ship { position: absolute; left: 50%; top: 28px; width: 120px; height: 120px; margin-left: -60px; transform: rotate(-16deg); filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.5)) drop-shadow(0 14px 10px rgba(0, 0, 0, 0.6)); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 4; } /* Tiros subindo da nave em direção aos inimigos */ .space-bolt { position: absolute; width: 5px; height: 40px; border-radius: 4px; background: linear-gradient(180deg, #ffffff 0%, #a5f3fc 18%, rgba(34, 211, 238, 0.9) 50%, rgba(34, 211, 238, 0) 100%); filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.95)); transform-origin: bottom center; z-index: 3; animation: boltPulse 1s ease-in-out infinite; } .sb1 { left: 124px; top: 44px; transform: rotate(38deg); } .sb2 { left: 50px; top: 54px; transform: rotate(-42deg); animation-delay: 0.3s; } @keyframes boltPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } } .space-enemy { position: absolute; width: 44px; height: 44px; filter: hue-rotate(160deg) saturate(1.5) brightness(0.95) drop-shadow(0 0 10px rgba(248, 113, 113, 0.55)); z-index: 2; opacity: 0.92; } .en1 { right: 4px; top: 12px; transform: rotate(150deg); } .en2 { left: 4px; top: 44px; transform: rotate(200deg) scale(0.78); opacity: 0.8; } .space-hit { position: absolute; width: 22px; height: 22px; z-index: 4; filter: hue-rotate(168deg) saturate(1.9) drop-shadow(0 0 9px rgba(251, 146, 60, 0.95)); animation: hitPop 1.3s ease-in-out infinite; } .ht1 { right: 16px; top: 24px; width: 24px; height: 24px; } .ht2 { left: 13px; top: 53px; width: 20px; height: 20px; animation-delay: 0.45s; } @keyframes hitPop { 0%, 100% { transform: scale(0.65); opacity: 0.45; } 50% { transform: scale(1.15); opacity: 1; } } .product:hover .space-ship { transform: rotate(-16deg) translateY(-8px) scale(1.07); } /* ========================================= DOMINÓ 3D (peças em pé sobre a mesa) ========================================= */ .product-visual.domino { background: radial-gradient(circle at 50% 120%, #0f766e 0%, #05100e 80%); } .product-visual.domino::before { content: ""; position: absolute; width: 150px; height: 150px; background: #2dd4bf; border-radius: 50%; filter: blur(50px); opacity: 0.32; z-index: 0; bottom: -20px; } .domino-scene { position: relative; width: 190px; height: 172px; z-index: 1; perspective: 700px; } .domino-table { position: absolute; left: 50%; bottom: 4px; width: 178px; height: 76px; margin-left: -89px; transform: rotateX(64deg); background: linear-gradient(180deg, #134e4a 0%, #072e2a 60%, #041f1c 100%); border-radius: 10px; border: 1px solid rgba(45, 212, 191, 0.2); box-shadow: 0 26px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(45, 212, 191, 0.35); } .dom-tile { position: absolute; width: 48px; height: 96px; border-radius: 9px; background: linear-gradient(150deg, #fffdf6 0%, #f4ecd8 55%, #ddd1b6 100%); border: 1px solid rgba(120, 113, 108, 0.5); box-shadow: 0 12px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset -2px 0 4px rgba(0, 0, 0, 0.12); display: flex; flex-direction: column; overflow: hidden; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 3; } .dom-tile::before { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; background: linear-gradient(90deg, rgba(120, 113, 108, 0.12) 0%, rgba(120, 113, 108, 0.85) 50%, rgba(120, 113, 108, 0.12) 100%); } .dom-half { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 6px 7px; } .pip { width: 9px; height: 9px; border-radius: 50%; align-self: center; justify-self: center; background: radial-gradient(circle at 40% 35%, #475569 0%, #1e293b 55%, #0b1220 100%); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.85); } .g1 { grid-area: 1 / 1; } .g2 { grid-area: 1 / 2; } .g3 { grid-area: 1 / 3; } .g4 { grid-area: 2 / 1; } .g5 { grid-area: 2 / 2; } .g6 { grid-area: 2 / 3; } .g7 { grid-area: 3 / 1; } .g8 { grid-area: 3 / 2; } .g9 { grid-area: 3 / 3; } .dt-left { left: 42px; bottom: 24px; transform: rotateZ(-9deg) rotateY(12deg); } .dt-right { left: 100px; bottom: 30px; transform: rotateZ(8deg) rotateY(-10deg); z-index: 5; } .product:hover .dt-left { transform: rotateZ(-12deg) rotateY(12deg) translateY(-6px); } .product:hover .dt-right { transform: rotateZ(11deg) rotateY(-10deg) translateY(-8px); } /* Botões 3D dos novos jogos (mesma mecânica, cores próprias) */ .btn-game-3d { background: linear-gradient(180deg, var(--b1) 0%, var(--b2) 55%, var(--b3) 100%); color: var(--fg); box-shadow: 0 5px 0 var(--b4), 0 10px 18px -4px rgba(var(--glow), 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.6); } .btn-game-3d:hover { filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 7px 0 var(--b4), 0 14px 22px -4px rgba(var(--glow), 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.7); } .btn-game-3d:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--b4), 0 3px 8px rgba(var(--glow), 0.3), inset 0 2px 4px rgba(0, 0, 0, 0.25); } .btn-hotwire-3d { --b1: #fdba74; --b2: #f97316; --b3: #ea580c; --b4: #9a3412; --fg: #2b0f00; --glow: 249, 115, 22; } .btn-rally-3d { --b1: #93c5fd; --b2: #3b82f6; --b3: #2563eb; --b4: #1e40af; --fg: #061c3d; --glow: 59, 130, 246; } .btn-space-3d { --b1: #c4b5fd; --b2: #8b5cf6; --b3: #7c3aed; --b4: #5b21b6; --fg: #1b0f3a; --glow: 139, 92, 246; } .btn-domino-3d { --b1: #67e8f9; --b2: #06b6d4; --b3: #0891b2; --b4: #155e75; --fg: #03252b; --glow: 6, 182, 212; } /* ========================================= NÚMERO DO PRODUTO (medalha 3D) ========================================= */ .num-badge { position: absolute; top: 12px; left: 12px; width: 52px; height: 52px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 27px; font-weight: 900; font-style: italic; line-height: 1; color: #ffffff; text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55); background: linear-gradient(180deg, var(--c1) 0%, var(--c2) 55%, var(--c3) 100%); border: 1.5px solid rgba(255, 255, 255, 0.6); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.55), 0 0 20px rgba(var(--glow), 0.5), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -4px 6px rgba(0, 0, 0, 0.35); transform: rotate(-5deg); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 6; pointer-events: none; } .num-badge::before { content: ""; position: absolute; inset: 3px 3px 55%; border-radius: 10px 10px 14px 14px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)); } .product:hover .num-badge { transform: rotate(-5deg) translateY(-3px) scale(1.06); } .num-1 { --c1: #93c5fd; --c2: #3b82f6; --c3: #1d4ed8; --glow: 59, 130, 246; } .num-2 { --c1: #fca5a5; --c2: #ef4444; --c3: #b91c1c; --glow: 239, 68, 68; } .num-3 { --c1: #fde047; --c2: #f59e0b; --c3: #d97706; --glow: 245, 158, 11; } .num-4 { --c1: #fdba74; --c2: #f97316; --c3: #c2410c; --glow: 249, 115, 22; } .num-5 { --c1: #c4b5fd; --c2: #8b5cf6; --c3: #6d28d9; --glow: 139, 92, 246; } .num-6 { --c1: #5eead4; --c2: #14b8a6; --c3: #0f766e; --glow: 20, 184, 166; } .num-7 { --c1: #86efac; --c2: #22c55e; --c3: #15803d; --glow: 34, 197, 94; } .num-8 { --c1: #f9a8d4; --c2: #ec4899; --c3: #be185d; --glow: 236, 72, 153; } /* ========================================= TELINHA DE BUSCA POR NÚMERO (estilo monitor) ========================================= */ .topbar { display: flex; justify-content: flex-start; margin-bottom: 18px; } .monitor { width: 212px; padding: 9px 10px 11px; border-radius: 18px; position: relative; background: linear-gradient(180deg, #334155 0%, #1e293b 45%, #0f172a 100%); border: 1px solid rgba(148, 163, 184, 0.35); box-shadow: 0 20px 30px -14px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -3px 8px rgba(0, 0, 0, 0.6); } .monitor::before, .monitor::after { content: ""; position: absolute; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #cbd5e1, #475569 70%); opacity: 0.8; } .monitor::before { left: 10px; } .monitor::after { right: 10px; } .monitor-screen { position: relative; border-radius: 10px; background: radial-gradient(circle at 50% 35%, #0b3f3c 0%, #061f20 62%, #020b0c 100%); border: 2px solid #020617; box-shadow: inset 0 0 20px rgba(34, 211, 238, 0.35), inset 0 4px 10px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.08); padding: 6px 10px 4px; overflow: hidden; } .monitor-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0 1px, rgba(255, 255, 255, 0) 1px 3px), linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 45%); } .monitor-input { position: relative; z-index: 1; display: block; width: 100%; background: transparent; border: 0; outline: 0; text-align: center; color: #67e8f9; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 44px; font-weight: 800; line-height: 1.05; letter-spacing: 2px; text-shadow: 0 0 10px rgba(34, 211, 238, 0.95), 0 0 24px rgba(34, 211, 238, 0.55); caret-color: #22d3ee; } .monitor-input::placeholder { color: rgba(103, 232, 249, 0.45); text-shadow: 0 0 8px rgba(34, 211, 238, 0.35); } .monitor-btn { display: block; width: 100%; margin-top: 9px; padding: 10px 8px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.28); background: linear-gradient(180deg, #4ade80 0%, #22c55e 55%, #16a34a 100%); color: #052e16; font-size: 11.5px; font-weight: 900; letter-spacing: -0.1px; cursor: pointer; box-shadow: 0 4px 0 #15803d, 0 10px 16px -6px rgba(34, 197, 94, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.55); transition: transform 0.12s ease, filter 0.15s ease; } .monitor-btn:hover { filter: brightness(1.06); } .monitor-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #15803d, inset 0 2px 4px rgba(0, 0, 0, 0.3); } .monitor-reset { display: block; width: 100%; margin-top: 7px; padding: 3px 0; background: none; border: 0; color: #94a3b8; font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: underline; } .monitor-reset[hidden] { display: none; } .monitor-reset:hover { color: #e2e8f0; } .monitor-msg { margin-top: 7px; font-size: 10.5px; line-height: 1.35; text-align: center; color: #64748b; } .monitor-msg.warn { color: #fca5a5; } /* Resultado da busca: só um produto na tela */ .product.is-hidden { display: none; } .products.only-one { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; } .products.only-one .product:not(.is-hidden) { animation: cardIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; } @keyframes cardIn { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } } /* Footer note */ .note { text-align: center; margin-top: 28px; font-size: 13px; color: var(--muted); line-height: 1.5; } .note strong { color: #cbd5e1; } /* Modal Pix */ .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.84); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; overflow-y: auto; } .modal-backdrop.open { display: flex; } .modal { background: #1e293b; border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; width: 100%; max-width: 420px; padding: 22px 20px 24px; position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75); animation: popIn 0.18s ease-out; margin: auto; } @keyframes popIn { from { opacity: 0; transform: scale(0.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } } .modal-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(255,255,255,0.08); color: #cbd5e1; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; } .modal-close:hover { background: rgba(255,255,255,0.16); color: #fff; } .modal-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; font-size: 11px; font-weight: 800; padding: 5px 11px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; } .modal h3 { font-size: 19px; font-weight: 800; line-height: 1.25; padding-right: 32px; } .modal-price { font-size: 24px; font-weight: 800; color: #4ade80; margin-top: 4px; margin-bottom: 14px; } .qr-box { background: #ffffff; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 14px; } #qrcode { width: 190px; height: 190px; display: flex; align-items: center; justify-content: center; } #qrcode img, #qrcode canvas { display: block; width: 190px !important; height: 190px !important; } .qr-hint { color: #334155; font-size: 11.5px; font-weight: 700; margin-top: 8px; text-align: center; } .pix-copy-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; display: block; } .pix-code-row { display: flex; gap: 8px; margin-bottom: 12px; } .pix-code-input { flex: 1; background: #0f172a; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; color: #cbd5e1; font-size: 12px; padding: 10px 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; outline: none; min-width: 0; } .btn-copy { background: #3b82f6; color: #fff; border: none; border-radius: 10px; padding: 0 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; transition: background 0.15s; } .btn-copy:hover { background: #2563eb; } .btn-copy.copied { background: #16a34a; } .btn-wa-proof { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #22c55e; color: #052e16; font-size: 14px; font-weight: 800; padding: 13px 16px; border-radius: 12px; text-decoration: none; margin-top: 6px; transition: background 0.15s, transform 0.15s; } .btn-wa-proof:hover { background: #16a34a; } .btn-wa-proof:active { transform: scale(0.98); } .modal-footer-tip { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 10px; line-height: 1.4; } /* Mobile */ @media (max-width: 600px) { body { padding: 18px 12px 40px; } header { margin-bottom: 22px; } header h1 { font-size: 28px; } header p { font-size: 13.5px; } .topbar { margin-bottom: 14px; } .monitor { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 10px; align-items: stretch; } .monitor-screen { grid-column: 1; display: flex; align-items: center; } .monitor-input { font-size: 34px; } .monitor-btn { grid-column: 2; margin-top: 0; } .monitor-reset { grid-column: 1 / -1; margin-top: 0; } .monitor-msg { grid-column: 1 / -1; margin-top: 0; } .num-badge { width: 40px; height: 40px; font-size: 21px; border-radius: 12px; top: 8px; left: 8px; } .products.only-one { max-width: 100%; } .products { grid-template-columns: 1fr; gap: 14px; } .product-visual { height: 170px; } .chess-scene { transform: scale(0.9); } .checkers-scene { transform: scale(0.9); } .hw-scene, .space-scene, .domino-scene { transform: scale(0.9); } .img-calculator { width: 95px; height: 95px; } .img-brush { width: 95px; height: 95px; } .img-pencil { width: 78px; height: 78px; } .img-money { width: 80px; height: 80px; } .product-body { padding: 16px; } .product h2 { font-size: 16px; } .product .desc { font-size: 12.5px; margin-bottom: 14px; } .price { font-size: 18px; } /* Ajuste fino do botão no celular (Removido o max-width) */ .btn-buy-3d { font-size: 12px; padding: 11px 10px; gap: 4px; } .btn-buy-3d .icon-3d { width: 18px; height: 18px; } #qrcode, #qrcode img, #qrcode canvas { width: 170px !important; height: 170px !important; } } 
-
-Buscar pelo número Ver todos os produtos 
-
-Digite de 1 a 8
-
-✨ Produtos Digitais
-
-Escolha o que você quer
-
-Pague via Pix (QR Code ou Copia e Cola) e envie o comprovante no WhatsApp
-
-1 
-
-￼ ￼ ￼ ￼ 
-
-Jogo
-
-Joguinho de Xadrez
-
-Jogo de xadrez completo em HTML. Jogue no celular ou no computador, sem precisar instalar nada. 
-
-R$ 10,00
-
-Pagar e Enviar Comprovante 
-
-2 
-
-Jogo
-
-Joguinho de Damas
-
-Jogo de damas completo em HTML. Jogue contra o computador, sem precisar instalar nada. 
-
-R$ 10,00
-
-Pagar e Enviar Comprovante 
-
-3 
-
-Jogo
-
-Joguinho de Fio Quente
-
-Passe a argola pelo arame sem encostar. Se encostar, dá choque e perde — direto no navegador. 
-
-R$ 10,00
-
-Pagar e Enviar Comprovante 
-
-4 
-
-￼ 
-
-Jogo
-
-Joguinho de Rali Trilha
-
-Corrida de rali fora de estrada em HTML. Acelere pela trilha, desvie dos obstáculos e chegue ao fim. 
-
-R$ 10,00
-
-Pagar e Enviar Comprovante 
-
-5 
-
-￼ 
-
-￼ ￼ ￼ ￼ 
-
-Jogo
-
-Joguinho de Nave Espacial
-
-Nave espacial em HTML: destrua os inimigos no espaço, desvie dos tiros e sobreviva o máximo que puder. 
-
-R$ 10,00
-
-Pagar e Enviar Comprovante 
-
-6 
-
-Jogo
-
-Joguinho de Dominó
-
-Dominó completo em HTML. Jogue contra o computador, sem precisar instalar nada. 
-
-R$ 10,00
-
-Pagar e Enviar Comprovante 
-
-7 
-
-￼ ￼ 
-
-Ferramenta
-
-Calculadora de Juros Compostos
-
-Simule investimentos com aportes, taxa e período. Gráfico + tabela completa. Funciona no celular. 
-
-R$ 5,00
-
-Pagar e Enviar Comprovante 
-
-8 
-
-￼ ￼ 
-
-Ferramenta
-
-Quadro de Desenho Infantil
-
-Quadro de pintar estilo Paint, feito para crianças. Cores, pincéis e borracha — tudo direto no navegador. 
-
-R$ 10,00
-
-Pagar e Enviar Comprovante 
-
-Após o pagamento via Pix, clique em enviar comprovante no WhatsApp.
-Entrega rápida do arquivo HTML e suporte incluso. 
-
-✕ 
-
-💠 Pagamento Instantâneo via Pix
-
-Produto
-
-R$ 0,00
-
-Opção 1: Escaneie o QR Code com o app do seu banco
-
-Opção 2: Pix Copia e Cola (já vai com o valor exato) 
-
-Copiar 
-
-💬 Já paguei — Enviar comprovante 
-
-Ao abrir o WhatsApp com o nome e valor do produto, basta anexar o comprovante do Pix para receber seu arquivo. 
-
-const PIX_CONFIG = { key: "fe552d55-0ab6-4c68-908c-b907af61cd00", name: "HERMES JUNEO DE JESUS FER", city: "MONTES CLAROS", whatsapp: "5538984107709" }; let qrInstance = null; function emvField(id, value) { const str = String(value); const len = str.length.toString().padStart(2, "0"); return id + len + str; } function crc16CCITT(payload) { let crc = 0xFFFF; for (let i = 0; i < payload.length; i++) { crc ^= payload.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) { if ((crc & 0x8000) !== 0) { crc = ((crc << 1) ^ 0x1021) & 0xFFFF; } else { crc = (crc << 1) & 0xFFFF; } } } return crc.toString(16).toUpperCase().padStart(4, "0"); } function generatePixPayload(amount) { const merchantAccount = emvField("00", "br.gov.bcb.pix") + emvField("01", PIX_CONFIG.key); const amountStr = Number(amount).toFixed(2); const additionalData = emvField("05", "***"); const rawPayload = emvField("00", "01") + emvField("26", merchantAccount) + emvField("52", "0000") + emvField("53", "986") + emvField("54", amountStr) + emvField("58", "BR") + emvField("59", PIX_CONFIG.name.slice(0, 25)) + emvField("60", PIX_CONFIG.city.slice(0, 15)) + emvField("62", additionalData) + "6304"; return rawPayload + crc16CCITT(rawPayload); } function formatBRL(value) { return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); } function renderQRCode(pixCode) { const container = document.getElementById("qrcode"); container.innerHTML = ""; if (typeof QRCode !== "undefined") { qrInstance = new QRCode(container, { text: pixCode, width: 190, height: 190, colorDark: "#0f172a", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M }); } else { container.innerHTML = '<span style="color:#475569;font-size:12px;text-align:center;padding:8px;">Use o Pix Copia e Cola abaixo</span>'; } } function openPixModal(productName, price) { const formattedPrice = formatBRL(price); const pixCode = generatePixPayload(price); document.getElementById("modalTitle").textContent = productName; document.getElementById("modalPrice").textContent = formattedPrice; document.getElementById("pixPayloadInput").value = pixCode; renderQRCode(pixCode); const copyBtn = document.getElementById("btnCopyPix"); copyBtn.textContent = "Copiar"; copyBtn.classList.remove("copied"); const message = `Olá! Acabei de fazer o Pix de *${formattedPrice}* referente ao produto *${productName}*. Segue o comprovante:`; const waUrl = `https://wa.me/${PIX_CONFIG.whatsapp}?text=${encodeURIComponent(message)}`; document.getElementById("btnSendProof").href = waUrl; document.getElementById("pixModal").classList.add("open"); } function closePixModal() { document.getElementById("pixModal").classList.remove("open"); } function handleBackdropClick(event) { if (event.target.id === "pixModal") { closePixModal(); } } function copyPixCode() { const input = document.getElementById("pixPayloadInput"); const btn = document.getElementById("btnCopyPix"); input.select(); input.setSelectionRange(0, 99999); const onCopied = () => { btn.textContent = "Copiado!"; btn.classList.add("copied"); setTimeout(() => { btn.textContent = "Copiar"; btn.classList.remove("copied"); }, 2500); }; if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(input.value).then(onCopied).catch(() => { document.execCommand("copy"); onCopied(); }); } else { document.execCommand("copy"); onCopied(); } } document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePixModal(); }); /* ===== Busca por número (monitorzinho) ===== */ (function () { const input = document.getElementById("numSearch"); const btnSearch = document.getElementById("btnSearch"); const btnReset = document.getElementById("btnReset"); const msg = document.getElementById("monitorMsg"); const list = document.querySelector(".products"); const cards = Array.from(document.querySelectorAll(".product")); function setMsg(text, warn) { msg.textContent = text; msg.classList.toggle("warn", !!warn); } function showAll(scrollTop) { cards.forEach((c) => c.classList.remove("is-hidden")); list.classList.remove("only-one"); btnReset.hidden = true; input.value = ""; setMsg("Digite de 1 a 8", false); if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" }); } function showNumber(num) { const card = cards.find((c) => c.dataset.num === num); if (!card) { cards.forEach((c) => c.classList.remove("is-hidden")); list.classList.remove("only-one"); btnReset.hidden = true; setMsg("Número " + num + " não existe. Use 1 a 8.", true); return; } cards.forEach((c) => c.classList.toggle("is-hidden", c !== card)); list.classList.add("only-one"); btnReset.hidden = false; setMsg("Mostrando " + num + " — " + card.querySelector("h2").textContent, false); card.scrollIntoView({ behavior: "smooth", block: "center" }); } input.addEventListener("input", function () { const digits = this.value.replace(/\D/g, "").slice(0, 1); this.value = digits; if (!digits) { showAll(false); return; } showNumber(digits); }); input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); const digits = this.value.replace(/\D/g, ""); if (digits) showNumber(digits); else setMsg("Digite um número de 1 a 8.", true); } }); btnSearch.addEventListener("click", function () { const digits = input.value.replace(/\D/g, ""); if (!digits) { setMsg("Digite um número de 1 a 8.", true); input.focus(); return; } showNumber(digits); }); btnReset.addEventListener("click", function () { showAll(true); }); })(); 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f172a" />
+<title>Meus Produtos Digitais</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-hover: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #22c55e;
+    --accent-dark: #16a34a;
+    --purple: #8b5cf6;
+    --pink: #ec4899;
+    --blue: #3b82f6;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 24px 16px 50px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  header .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+    letter-spacing: 0.3px;
+  }
+  
+  /* Título 3D Colorido */
+  header h1 {
+    position: relative;
+    font-size: clamp(28px, 6.4vw, 46px);
+    font-weight: 900;
+    letter-spacing: -1.2px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    background-image: linear-gradient(180deg, #ffffff 0%, #c8f7ff 14%, #43e8e0 30%, #38a4ff 50%, #8f6bff 70%, #e05cff 88%, #ff9bf2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter:
+      drop-shadow(0 3px 0 #1e40af)
+      drop-shadow(0 6px 0 #312e81)
+      drop-shadow(0 9px 1px rgba(0, 0, 0, 0.35))
+      drop-shadow(0 16px 20px rgba(15, 23, 42, 0.55))
+      drop-shadow(0 0 30px rgba(139, 92, 246, 0.35));
+  }
+
+  /* Brilho que passeia pelo título */
+  header h1::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    pointer-events: none;
+    background-image: linear-gradient(115deg, rgba(255,255,255,0) 32%, rgba(255,255,255,0.85) 47%, rgba(255,255,255,0) 62%);
+    background-size: 260% 100%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: titleShine 5s ease-in-out infinite;
+  }
+  @keyframes titleShine {
+    0%, 100% { background-position: 190% 0; }
+    50% { background-position: -90% 0; }
+  }
+
+  @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+    header h1 {
+      color: #ffffff;
+      -webkit-text-fill-color: #ffffff;
+      text-shadow: 0 2px 0 #1e3a8a, 0 4px 0 #312e81, 0 12px 16px rgba(0, 0, 0, 0.6);
+    }
+    header h1::after { display: none; }
+  }
+  
+  header p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* Products grid */
+  .products {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .product {
+    background: var(--card);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7);
+  }
+
+  /* Área da Imagem 3D */
+  .product-visual {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    perspective: 1000px;
+  }
+
+  /* Fundos Coloridos e Iluminação (Glow) */
+  .product-visual.chess {
+    background: radial-gradient(circle at 50% 120%, #1e3a8a 0%, #0f172a 80%);
+  }
+  .product-visual.chess::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: #3b82f6;
+    border-radius: 50%;
+    filter: blur(50px);
+    opacity: 0.4;
+    z-index: 0;
+    bottom: -20px;
+  }
+
+  .product-visual.calc {
+    background: radial-gradient(circle at 50% 120%, #6d28d9 0%, #1e1b4b 80%);
+  }
+  .product-visual.calc::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: #f59e0b;
+    border-radius: 50%;
+    filter: blur(50px);
+    opacity: 0.5;
+    z-index: 0;
+    bottom: -20px;
+  }
+
+  /* =========================================
+     TABULEIRO DE XADREZ 3D (CSS + Icons8)
+     ========================================= */
+  .chess-scene {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    perspective: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+  
+  /* Sombra de contato no chão, debaixo do tabuleiro */
+  .chess-scene::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    width: 185px;
+    height: 40px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 70%);
+    filter: blur(4px);
+    z-index: 0;
+  }
+
+  .chess-board {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 130px;
+    height: 130px;
+    background: repeating-conic-gradient(#f0d9b5 0% 25%, #b58863 0% 50%) 50% / 32.5px 32.5px;
+    transform: rotateX(50deg) rotateZ(-20deg);
+    transform-style: preserve-3d;
+    border-radius: 6px;
+    border: 6px solid #5d4037;
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25), inset 0 0 18px rgba(0,0,0,0.35);
+    z-index: 1;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  /* Espessura 3D real: corpo de madeira abaixo da superfície */
+  .chess-board::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    background: linear-gradient(180deg, #6d4c41 0%, #4e342e 45%, #2d1a12 100%);
+    border-radius: 6px;
+    transform: translateZ(-16px);
+    box-shadow: 0 45px 45px rgba(0,0,0,0.65);
+  }
+
+  /* Brilho de luz varrendo as casas */
+  .chess-board::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.08) 30%, rgba(255,255,255,0) 55%);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  /* O tabuleiro levanta suavemente ao passar o mouse */
+  .product:hover .chess-board {
+    transform: rotateX(52deg) rotateZ(-20deg) translateZ(6px);
+  }
+
+  .piece {
+    position: absolute;
+    filter: drop-shadow(0 15px 10px rgba(0,0,0,0.7));
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  
+  /* Posicionamento das peças sobre o tabuleiro */
+  .p-knight { width: 65px; bottom: 25px; left: 0px; z-index: 3; }
+  .p-pawn1 { width: 45px; bottom: 0px; left: 85px; z-index: 2; }
+  .p-rook { width: 55px; bottom: 55px; right: 0px; z-index: 4; }
+  .p-queen { width: 60px; bottom: 10px; right: 40px; z-index: 5; }
+
+  /* Efeito Hover do Xadrez */
+  .product:hover .p-knight { transform: translateY(-10px) scale(1.1) rotate(-5deg); }
+  .product:hover .p-pawn1 { transform: translateY(-5px) scale(1.1) rotate(5deg); }
+  .product:hover .p-rook { transform: translateY(-12px) scale(1.1) rotate(10deg); }
+  .product:hover .p-queen { transform: translateY(-8px) scale(1.1) rotate(-5deg); }
+
+  /* =========================================
+     CALCULADORA + DINHEIRO 3D
+     ========================================= */
+  .img-calc-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    height: 100%;
+  }
+
+  .img-calculator {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    transform: translateX(15px) scale(1.1);
+    z-index: 2;
+    filter: drop-shadow(0 15px 15px rgba(0,0,0,0.6));
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .img-money {
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+    transform: translateX(-15px) translateY(10px);
+    z-index: 1;
+    filter: drop-shadow(0 15px 15px rgba(0,0,0,0.6));
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .product:hover .img-calculator {
+    transform: translateX(25px) scale(1.2) rotate(-5deg);
+    filter: drop-shadow(0 25px 25px rgba(0,0,0,0.8));
+  }
+
+  .product:hover .img-money {
+    transform: translateX(-25px) translateY(5px) scale(1.15) rotate(10deg);
+    filter: drop-shadow(0 25px 25px rgba(0,0,0,0.8));
+  }
+
+  .product-body {
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    background: var(--card);
+    position: relative;
+    z-index: 2;
+  }
+
+  .product-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .product h2 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+  }
+
+  .product .desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+    margin-bottom: 16px;
+    flex: 1;
+  }
+
+  /* CORREÇÃO DO LAYOUT DO FOOTER */
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px; /* Aumentado levemente para dar respiro */
+    flex-wrap: nowrap; 
+    margin-top: auto; /* Garante que o footer fique sempre no final do card */
+  }
+
+  .price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #4ade80;
+    letter-spacing: -0.4px;
+    white-space: nowrap; 
+    flex-shrink: 0;
+  }
+  .price span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* Botões 3D Profissionais por Produto */
+  .btn-buy-3d {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px; 
+    padding: 11px 12px; 
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    cursor: pointer;
+    white-space: nowrap; 
+    overflow: hidden;
+    flex: 1; /* Ocupa todo o espaço restante */
+    /* max-width: 165px; REMOVIDO PARA ESTICAR ATÉ PERTO DO PREÇO */
+    transform: translateY(0);
+    transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.15s ease;
+  }
+
+  /* Reflexo brilhante superior 3D */
+  .btn-buy-3d::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 48%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+  }
+
+  .btn-buy-3d .icon-3d {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+    transition: transform 0.18s ease;
+  }
+
+  .btn-buy-3d:hover .icon-3d {
+    transform: scale(1.12) rotate(-4deg);
+  }
+
+  /* Estilo 3D Xadrez (Esmeralda / Turquesa) */
+  .btn-chess-3d {
+    background: linear-gradient(180deg, #34d399 0%, #10b981 55%, #059669 100%);
+    color: #032218;
+    box-shadow:
+      0 5px 0 #047857,
+      0 10px 18px -4px rgba(16, 185, 129, 0.45),
+      inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  }
+  .btn-chess-3d:hover {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow:
+      0 7px 0 #047857,
+      0 14px 22px -4px rgba(16, 185, 129, 0.55),
+      inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  }
+  .btn-chess-3d:active {
+    transform: translateY(4px);
+    box-shadow:
+      0 1px 0 #047857,
+      0 3px 8px rgba(16, 185, 129, 0.3),
+      inset 0 2px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Estilo 3D Calculadora (Ouro / Âmbar / Verde-Lima) */
+  .btn-calc-3d {
+    background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
+    color: #271300;
+    box-shadow:
+      0 5px 0 #b45309,
+      0 10px 18px -4px rgba(245, 158, 11, 0.45),
+      inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  }
+  .btn-calc-3d:hover {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow:
+      0 7px 0 #b45309,
+      0 14px 22px -4px rgba(245, 158, 11, 0.55),
+      inset 0 1px 1px rgba(255, 255, 255, 0.75);
+  }
+  .btn-calc-3d:active {
+    transform: translateY(4px);
+    box-shadow:
+      0 1px 0 #b45309,
+      0 3px 8px rgba(245, 158, 11, 0.3),
+      inset 0 2px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  /* =========================================
+     TABULEIRO DE DAMAS 3D (100% CSS)
+     ========================================= */
+  .product-visual.checkers {
+    background: radial-gradient(circle at 50% 120%, #7f1d1d 0%, #1c0a0a 80%);
+  }
+  .product-visual.checkers::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: #ef4444;
+    border-radius: 50%;
+    filter: blur(50px);
+    opacity: 0.35;
+    z-index: 0;
+    bottom: -20px;
+  }
+
+  .checkers-scene {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    perspective: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+  .checkers-scene::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    width: 185px;
+    height: 40px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 70%);
+    filter: blur(4px);
+    z-index: 0;
+  }
+
+  .checkers-board {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 130px;
+    height: 130px;
+    background: repeating-conic-gradient(#e7c9a9 0% 25%, #991b1b 0% 50%) 50% / 32.5px 32.5px;
+    transform: rotateX(50deg) rotateZ(-20deg);
+    transform-style: preserve-3d;
+    border-radius: 6px;
+    border: 6px solid #450a0a;
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25), inset 0 0 18px rgba(0,0,0,0.35);
+    z-index: 1;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .checkers-board::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    background: linear-gradient(180deg, #7f1d1d 0%, #450a0a 45%, #200505 100%);
+    border-radius: 6px;
+    transform: translateZ(-16px);
+    box-shadow: 0 45px 45px rgba(0,0,0,0.65);
+  }
+  .checkers-board::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.08) 30%, rgba(255,255,255,0) 55%);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .product:hover .checkers-board {
+    transform: rotateX(52deg) rotateZ(-20deg) translateZ(6px);
+  }
+
+  /* Peças de dama em CSS 3D (discos com brilho) */
+  .dp {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .dp::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.85), rgba(255,255,255,0) 60%);
+  }
+  .dp-red {
+    background: radial-gradient(circle at 35% 30%, #fca5a5, #dc2626 55%, #7f1d1d);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+  }
+  .dp-dark {
+    background: radial-gradient(circle at 35% 30%, #a8a29e, #44403c 55%, #1c1917);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+  }
+  .dp1 { top: 8px;   left: 8px;  transform: translateZ(4px); }
+  .dp2 { top: 40px;  left: 40px; transform: translateZ(4px); }
+  .dp3 { top: 72px;  left: 8px;  transform: translateZ(4px); }
+  .dp4 { top: 72px;  left: 72px; transform: translateZ(4px); }
+  .product:hover .dp1 { transform: translateZ(22px); }
+  .product:hover .dp2 { transform: translateZ(14px); }
+  .product:hover .dp3 { transform: translateZ(26px); }
+  .product:hover .dp4 { transform: translateZ(12px); }
+
+  /* =========================================
+     GRUPO PINTURA 3D (pincel + lápis)
+     ========================================= */
+  .product-visual.paint {
+    background: radial-gradient(circle at 50% 120%, #a21caf 0%, #1e1b4b 80%);
+  }
+  .product-visual.paint::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: #f472b6;
+    border-radius: 50%;
+    filter: blur(50px);
+    opacity: 0.4;
+    z-index: 0;
+    bottom: -20px;
+  }
+
+  .img-paint-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    height: 100%;
+  }
+  .img-brush {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    transform: translateX(15px) scale(1.1);
+    z-index: 2;
+    filter: drop-shadow(0 15px 15px rgba(0,0,0,0.6));
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .img-pencil {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    transform: translateX(-15px) translateY(12px);
+    z-index: 1;
+    filter: drop-shadow(0 15px 15px rgba(0,0,0,0.6));
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .product:hover .img-brush {
+    transform: translateX(25px) scale(1.2) rotate(-8deg);
+    filter: drop-shadow(0 25px 25px rgba(0,0,0,0.8));
+  }
+  .product:hover .img-pencil {
+    transform: translateX(-25px) translateY(5px) scale(1.15) rotate(12deg);
+    filter: drop-shadow(0 25px 25px rgba(0,0,0,0.8));
+  }
+
+  /* Estilo 3D Pintura (Rosa) */
+  .btn-paint-3d {
+    background: linear-gradient(180deg, #f9a8d4 0%, #ec4899 55%, #db2777 100%);
+    color: #3b0620;
+    box-shadow:
+      0 5px 0 #9d174d,
+      0 10px 18px -4px rgba(236, 72, 153, 0.45),
+      inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  }
+  .btn-paint-3d:hover {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow:
+      0 7px 0 #9d174d,
+      0 14px 22px -4px rgba(236, 72, 153, 0.55),
+      inset 0 1px 1px rgba(255, 255, 255, 0.75);
+  }
+  .btn-paint-3d:active {
+    transform: translateY(4px);
+    box-shadow:
+      0 1px 0 #9d174d,
+      0 3px 8px rgba(236, 72, 153, 0.3),
+      inset 0 2px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  /* =========================================
+     FIO QUENTE 3D (arame + argola)
+     ========================================= */
+  .product-visual.hotwire {
+    background: radial-gradient(circle at 50% 120%, #7c2d12 0%, #180a06 80%);
+  }
+  .product-visual.hotwire::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: #f59e0b;
+    border-radius: 50%;
+    filter: blur(50px);
+    opacity: 0.38;
+    z-index: 0;
+    bottom: -20px;
+  }
+
+  .hw-scene {
+    position: relative;
+    width: 190px;
+    height: 172px;
+    z-index: 1;
+    perspective: 600px;
+  }
+
+  /* Placa metálica de base, deitada em perspectiva */
+  .hw-base {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 176px;
+    height: 58px;
+    margin-left: -88px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: linear-gradient(180deg, #3b4a61 0%, #22303f 45%, #0d1522 100%);
+    box-shadow:
+      0 26px 26px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: rotateX(64deg) rotateZ(-4deg);
+  }
+  .hw-base::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+  }
+
+  .hw-wire {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 190px;
+    height: 160px;
+    overflow: visible;
+    filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.55));
+    transform: rotateX(6deg);
+  }
+
+  /* Argola de metal passando pelo arame */
+  .hw-ring {
+    position: absolute;
+    left: 67px;
+    top: 61px;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    border: 5px solid #f59e0b;
+    transform: rotateX(46deg) rotateZ(-6deg);
+    box-shadow:
+      inset 0 3px 5px rgba(255, 255, 255, 0.7),
+      inset 0 -3px 6px rgba(120, 53, 15, 0.85),
+      0 10px 14px rgba(0, 0, 0, 0.55),
+      0 0 16px rgba(250, 204, 21, 0.4);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 4;
+  }
+  .hw-ring::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2px solid rgba(254, 240, 138, 0.4);
+  }
+
+  /* Faísca de choque encostando no arame */
+  .hw-spark {
+    position: absolute;
+    left: 58px;
+    top: 57px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    z-index: 6;
+    background: radial-gradient(circle, #ffffff 0%, #fffde7 14%, #fde047 32%, rgba(250, 204, 21, 0.5) 52%, rgba(249, 115, 22, 0) 72%);
+    filter: drop-shadow(0 0 12px rgba(250, 204, 21, 1));
+    animation: hwSpark 1.1s ease-in-out infinite;
+  }
+  .hw-spark::before,
+  .hw-spark::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 2px;
+    width: 44px;
+    margin: -1px 0 0 -22px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #fffbeb 44%, #ffffff 50%, #fffbeb 56%, rgba(255, 255, 255, 0) 100%);
+    transform: rotate(22deg);
+  }
+  .hw-spark::after {
+    width: 30px;
+    margin-left: -15px;
+    transform: rotate(-44deg);
+  }
+  @keyframes hwSpark {
+    0%, 100% { transform: scale(0.72) rotate(-8deg); opacity: 0.55; }
+    50% { transform: scale(1.15) rotate(6deg); opacity: 1; }
+  }
+
+  .product:hover .hw-ring {
+    transform: rotateX(46deg) rotateZ(-6deg) translateY(-10px) translateZ(14px);
+  }
+
+  /* =========================================
+     RALI TRILHA 3D (estrada de terra + carro)
+     ========================================= */
+  .product-visual.rally {
+    background: radial-gradient(circle at 50% 120%, #78350f 0%, #180d05 80%);
+  }
+  .product-visual.rally::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: #f59e0b;
+    border-radius: 50%;
+    filter: blur(50px);
+    opacity: 0.32;
+    z-index: 0;
+    bottom: -20px;
+  }
+
+  .rally-scene {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 172px;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .rally-art {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 172px;
+  }
+
+  .rally-car {
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 80px;
+    height: 80px;
+    margin-left: -40px;
+    transform: rotate(-2deg);
+    filter: drop-shadow(0 16px 12px rgba(0, 0, 0, 0.8));
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 4;
+  }
+
+  .rally-dust {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(253, 230, 138, 0.55) 0%, rgba(180, 83, 9, 0) 70%);
+    filter: blur(4px);
+    z-index: 3;
+  }
+  .rd1 { left: calc(50% - 56px); bottom: 4px; width: 32px; height: 32px; }
+  .rd2 { left: calc(50% - 76px); bottom: 16px; width: 42px; height: 42px; opacity: 0.7; }
+  .rd3 { right: calc(50% - 56px); bottom: 4px; width: 28px; height: 28px; }
+  .rd4 { right: calc(50% - 76px); bottom: 16px; width: 38px; height: 38px; opacity: 0.65; }
+
+  .rally-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 104px;
+    height: 20px;
+    margin-left: -52px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 70%);
+    filter: blur(3px);
+    z-index: 3;
+  }
+
+  .product:hover .rally-car {
+    transform: translateY(-6px) rotate(-4deg) scale(1.06);
+  }
+
+  /* =========================================
+     NAVE ESPACIAL 3D (nave + tiros + inimigos)
+     ========================================= */
+  .product-visual.space {
+    background: radial-gradient(circle at 50% 118%, #1e1b4b 0%, #060814 80%);
+  }
+  .product-visual.space::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: #6366f1;
+    border-radius: 50%;
+    filter: blur(50px);
+    opacity: 0.38;
+    z-index: 0;
+    bottom: -20px;
+  }
+
+  .space-stars {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.9;
+    background-image:
+      radial-gradient(1.6px 1.6px at 14% 24%, #e0f2fe 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 78% 16%, #bae6fd 50%, transparent 51%),
+      radial-gradient(1.1px 1.1px at 34% 12%, #ffffff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 62% 34%, #c7d2fe 50%, transparent 51%),
+      radial-gradient(1.1px 1.1px at 88% 52%, #e0f2fe 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 8% 64%, #ffffff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 48% 74%, #bae6fd 50%, transparent 51%),
+      radial-gradient(1.1px 1.1px at 24% 46%, #c7d2fe 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 70% 84%, #ffffff 50%, transparent 51%);
+  }
+
+  .space-scene {
+    position: relative;
+    width: 190px;
+    height: 172px;
+    z-index: 1;
+  }
+
+  .space-ship {
+    position: absolute;
+    left: 50%;
+    top: 28px;
+    width: 120px;
+    height: 120px;
+    margin-left: -60px;
+    transform: rotate(-16deg);
+    filter:
+      drop-shadow(0 0 18px rgba(56, 189, 248, 0.5))
+      drop-shadow(0 14px 10px rgba(0, 0, 0, 0.6));
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 4;
+  }
+
+  /* Tiros subindo da nave em direção aos inimigos */
+  .space-bolt {
+    position: absolute;
+    width: 5px;
+    height: 40px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #ffffff 0%, #a5f3fc 18%, rgba(34, 211, 238, 0.9) 50%, rgba(34, 211, 238, 0) 100%);
+    filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.95));
+    transform-origin: bottom center;
+    z-index: 3;
+    animation: boltPulse 1s ease-in-out infinite;
+  }
+  .sb1 { left: 124px; top: 44px; transform: rotate(38deg); }
+  .sb2 { left: 50px; top: 54px; transform: rotate(-42deg); animation-delay: 0.3s; }
+  @keyframes boltPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .space-enemy {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    filter: hue-rotate(160deg) saturate(1.5) brightness(0.95) drop-shadow(0 0 10px rgba(248, 113, 113, 0.55));
+    z-index: 2;
+    opacity: 0.92;
+  }
+  .en1 { right: 4px; top: 12px; transform: rotate(150deg); }
+  .en2 { left: 4px; top: 44px; transform: rotate(200deg) scale(0.78); opacity: 0.8; }
+
+  .space-hit {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    z-index: 4;
+    filter: hue-rotate(168deg) saturate(1.9) drop-shadow(0 0 9px rgba(251, 146, 60, 0.95));
+    animation: hitPop 1.3s ease-in-out infinite;
+  }
+  .ht1 { right: 16px; top: 24px; width: 24px; height: 24px; }
+  .ht2 { left: 13px; top: 53px; width: 20px; height: 20px; animation-delay: 0.45s; }
+  @keyframes hitPop {
+    0%, 100% { transform: scale(0.65); opacity: 0.45; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  .product:hover .space-ship {
+    transform: rotate(-16deg) translateY(-8px) scale(1.07);
+  }
+
+  /* =========================================
+     DOMINÓ 3D (peças em pé sobre a mesa)
+     ========================================= */
+  .product-visual.domino {
+    background: radial-gradient(circle at 50% 120%, #0f766e 0%, #05100e 80%);
+  }
+  .product-visual.domino::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: #2dd4bf;
+    border-radius: 50%;
+    filter: blur(50px);
+    opacity: 0.32;
+    z-index: 0;
+    bottom: -20px;
+  }
+
+  .domino-scene {
+    position: relative;
+    width: 190px;
+    height: 172px;
+    z-index: 1;
+    perspective: 700px;
+  }
+
+  .domino-table {
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 178px;
+    height: 76px;
+    margin-left: -89px;
+    transform: rotateX(64deg);
+    background: linear-gradient(180deg, #134e4a 0%, #072e2a 60%, #041f1c 100%);
+    border-radius: 10px;
+    border: 1px solid rgba(45, 212, 191, 0.2);
+    box-shadow:
+      0 26px 30px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(45, 212, 191, 0.35);
+  }
+
+  .dom-tile {
+    position: absolute;
+    width: 48px;
+    height: 96px;
+    border-radius: 9px;
+    background: linear-gradient(150deg, #fffdf6 0%, #f4ecd8 55%, #ddd1b6 100%);
+    border: 1px solid rgba(120, 113, 108, 0.5);
+    box-shadow:
+      0 12px 16px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset -2px 0 4px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 3;
+  }
+  .dom-tile::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(120, 113, 108, 0.12) 0%, rgba(120, 113, 108, 0.85) 50%, rgba(120, 113, 108, 0.12) 100%);
+  }
+
+  .dom-half {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 6px 7px;
+  }
+
+  .pip {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    align-self: center;
+    justify-self: center;
+    background: radial-gradient(circle at 40% 35%, #475569 0%, #1e293b 55%, #0b1220 100%);
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.85),
+      0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+  .g1 { grid-area: 1 / 1; } .g2 { grid-area: 1 / 2; } .g3 { grid-area: 1 / 3; }
+  .g4 { grid-area: 2 / 1; } .g5 { grid-area: 2 / 2; } .g6 { grid-area: 2 / 3; }
+  .g7 { grid-area: 3 / 1; } .g8 { grid-area: 3 / 2; } .g9 { grid-area: 3 / 3; }
+
+  .dt-left {
+    left: 42px;
+    bottom: 24px;
+    transform: rotateZ(-9deg) rotateY(12deg);
+  }
+  .dt-right {
+    left: 100px;
+    bottom: 30px;
+    transform: rotateZ(8deg) rotateY(-10deg);
+    z-index: 5;
+  }
+
+  .product:hover .dt-left { transform: rotateZ(-12deg) rotateY(12deg) translateY(-6px); }
+  .product:hover .dt-right { transform: rotateZ(11deg) rotateY(-10deg) translateY(-8px); }
+
+  /* Botões 3D dos novos jogos (mesma mecânica, cores próprias) */
+  .btn-game-3d {
+    background: linear-gradient(180deg, var(--b1) 0%, var(--b2) 55%, var(--b3) 100%);
+    color: var(--fg);
+    box-shadow:
+      0 5px 0 var(--b4),
+      0 10px 18px -4px rgba(var(--glow), 0.45),
+      inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  }
+  .btn-game-3d:hover {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow:
+      0 7px 0 var(--b4),
+      0 14px 22px -4px rgba(var(--glow), 0.55),
+      inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  }
+  .btn-game-3d:active {
+    transform: translateY(4px);
+    box-shadow:
+      0 1px 0 var(--b4),
+      0 3px 8px rgba(var(--glow), 0.3),
+      inset 0 2px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  .btn-hotwire-3d { --b1: #fdba74; --b2: #f97316; --b3: #ea580c; --b4: #9a3412; --fg: #2b0f00; --glow: 249, 115, 22; }
+  .btn-rally-3d   { --b1: #93c5fd; --b2: #3b82f6; --b3: #2563eb; --b4: #1e40af; --fg: #061c3d; --glow: 59, 130, 246; }
+  .btn-space-3d   { --b1: #c4b5fd; --b2: #8b5cf6; --b3: #7c3aed; --b4: #5b21b6; --fg: #1b0f3a; --glow: 139, 92, 246; }
+  .btn-domino-3d  { --b1: #67e8f9; --b2: #06b6d4; --b3: #0891b2; --b4: #155e75; --fg: #03252b; --glow: 6, 182, 212; }
+
+  /* =========================================
+     NÚMERO DO PRODUTO (medalha 3D)
+     ========================================= */
+  .num-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    color: #ffffff;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
+    background: linear-gradient(180deg, var(--c1) 0%, var(--c2) 55%, var(--c3) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    box-shadow:
+      0 6px 12px rgba(0, 0, 0, 0.55),
+      0 0 20px rgba(var(--glow), 0.5),
+      inset 0 2px 3px rgba(255, 255, 255, 0.6),
+      inset 0 -4px 6px rgba(0, 0, 0, 0.35);
+    transform: rotate(-5deg);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 6;
+    pointer-events: none;
+  }
+  .num-badge::before {
+    content: "";
+    position: absolute;
+    inset: 3px 3px 55%;
+    border-radius: 10px 10px 14px 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  }
+  .product:hover .num-badge {
+    transform: rotate(-5deg) translateY(-3px) scale(1.06);
+  }
+
+  .num-1 { --c1: #93c5fd; --c2: #3b82f6; --c3: #1d4ed8; --glow: 59, 130, 246; }
+  .num-2 { --c1: #fca5a5; --c2: #ef4444; --c3: #b91c1c; --glow: 239, 68, 68; }
+  .num-3 { --c1: #fde047; --c2: #f59e0b; --c3: #d97706; --glow: 245, 158, 11; }
+  .num-4 { --c1: #fdba74; --c2: #f97316; --c3: #c2410c; --glow: 249, 115, 22; }
+  .num-5 { --c1: #c4b5fd; --c2: #8b5cf6; --c3: #6d28d9; --glow: 139, 92, 246; }
+  .num-6 { --c1: #5eead4; --c2: #14b8a6; --c3: #0f766e; --glow: 20, 184, 166; }
+  .num-7 { --c1: #86efac; --c2: #22c55e; --c3: #15803d; --glow: 34, 197, 94; }
+  .num-8 { --c1: #f9a8d4; --c2: #ec4899; --c3: #be185d; --glow: 236, 72, 153; }
+
+  /* =========================================
+     TELINHA DE BUSCA POR NÚMERO (estilo monitor)
+     ========================================= */
+  .topbar {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 18px;
+  }
+
+  .monitor {
+    width: 212px;
+    padding: 9px 10px 11px;
+    border-radius: 18px;
+    position: relative;
+    background: linear-gradient(180deg, #334155 0%, #1e293b 45%, #0f172a 100%);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    box-shadow:
+      0 20px 30px -14px rgba(0, 0, 0, 0.95),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -3px 8px rgba(0, 0, 0, 0.6);
+  }
+  .monitor::before,
+  .monitor::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #cbd5e1, #475569 70%);
+    opacity: 0.8;
+  }
+  .monitor::before { left: 10px; }
+  .monitor::after { right: 10px; }
+
+  .monitor-screen {
+    position: relative;
+    border-radius: 10px;
+    background: radial-gradient(circle at 50% 35%, #0b3f3c 0%, #061f20 62%, #020b0c 100%);
+    border: 2px solid #020617;
+    box-shadow:
+      inset 0 0 20px rgba(34, 211, 238, 0.35),
+      inset 0 4px 10px rgba(0, 0, 0, 0.85),
+      0 1px 0 rgba(255, 255, 255, 0.08);
+    padding: 6px 10px 4px;
+    overflow: hidden;
+  }
+  .monitor-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0 1px, rgba(255, 255, 255, 0) 1px 3px),
+      linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 45%);
+  }
+
+  .monitor-input {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    text-align: center;
+    color: #67e8f9;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.95), 0 0 24px rgba(34, 211, 238, 0.55);
+    caret-color: #22d3ee;
+  }
+  .monitor-input::placeholder {
+    color: rgba(103, 232, 249, 0.45);
+    text-shadow: 0 0 8px rgba(34, 211, 238, 0.35);
+  }
+
+  .monitor-btn {
+    display: block;
+    width: 100%;
+    margin-top: 9px;
+    padding: 10px 8px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: linear-gradient(180deg, #4ade80 0%, #22c55e 55%, #16a34a 100%);
+    color: #052e16;
+    font-size: 11.5px;
+    font-weight: 900;
+    letter-spacing: -0.1px;
+    cursor: pointer;
+    box-shadow:
+      0 4px 0 #15803d,
+      0 10px 16px -6px rgba(34, 197, 94, 0.65),
+      inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    transition: transform 0.12s ease, filter 0.15s ease;
+  }
+  .monitor-btn:hover { filter: brightness(1.06); }
+  .monitor-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #15803d, inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .monitor-reset {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    padding: 3px 0;
+    background: none;
+    border: 0;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .monitor-reset[hidden] { display: none; }
+  .monitor-reset:hover { color: #e2e8f0; }
+
+  .monitor-msg {
+    margin-top: 7px;
+    font-size: 10.5px;
+    line-height: 1.35;
+    text-align: center;
+    color: #64748b;
+  }
+  .monitor-msg.warn { color: #fca5a5; }
+
+  /* Resultado da busca: só um produto na tela */
+  .product.is-hidden { display: none; }
+  .products.only-one {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+  .products.only-one .product:not(.is-hidden) {
+    animation: cardIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Footer note */
+  .note {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .note strong {
+    color: #cbd5e1;
+  }
+
+  /* Modal Pix */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.84);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+    overflow-y: auto;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal {
+    background: #1e293b;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 22px;
+    width: 100%;
+    max-width: 420px;
+    padding: 22px 20px 24px;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+    animation: popIn 0.18s ease-out;
+    margin: auto;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.08);
+    color: #cbd5e1;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-close:hover {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+  }
+  .modal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .modal h3 {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.25;
+    padding-right: 32px;
+  }
+  .modal-price {
+    font-size: 24px;
+    font-weight: 800;
+    color: #4ade80;
+    margin-top: 4px;
+    margin-bottom: 14px;
+  }
+  .qr-box {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  #qrcode {
+    width: 190px;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #qrcode img,
+  #qrcode canvas {
+    display: block;
+    width: 190px !important;
+    height: 190px !important;
+  }
+  .qr-hint {
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-top: 8px;
+    text-align: center;
+  }
+  .pix-copy-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .pix-code-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .pix-code-input {
+    flex: 1;
+    background: #0f172a;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    color: #cbd5e1;
+    font-size: 12px;
+    padding: 10px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    outline: none;
+    min-width: 0;
+  }
+  .btn-copy {
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0 14px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .btn-copy:hover {
+    background: #2563eb;
+  }
+  .btn-copy.copied {
+    background: #16a34a;
+  }
+  .btn-wa-proof {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: #22c55e;
+    color: #052e16;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 13px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    margin-top: 6px;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .btn-wa-proof:hover {
+    background: #16a34a;
+  }
+  .btn-wa-proof:active {
+    transform: scale(0.98);
+  }
+  .modal-footer-tip {
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 10px;
+    line-height: 1.4;
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    body { padding: 18px 12px 40px; }
+    header { margin-bottom: 22px; }
+    header h1 { font-size: 28px; }
+    header p { font-size: 13.5px; }
+
+    .topbar { margin-bottom: 14px; }
+    .monitor {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px 10px;
+      align-items: stretch;
+    }
+    .monitor-screen { grid-column: 1; display: flex; align-items: center; }
+    .monitor-input { font-size: 34px; }
+    .monitor-btn { grid-column: 2; margin-top: 0; }
+    .monitor-reset { grid-column: 1 / -1; margin-top: 0; }
+    .monitor-msg { grid-column: 1 / -1; margin-top: 0; }
+
+    .num-badge {
+      width: 40px;
+      height: 40px;
+      font-size: 21px;
+      border-radius: 12px;
+      top: 8px;
+      left: 8px;
+    }
+    .products.only-one { max-width: 100%; }
+
+    .products {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .product-visual { height: 170px; }
+    
+    .chess-scene { transform: scale(0.9); }
+    .checkers-scene { transform: scale(0.9); }
+    .hw-scene, .space-scene, .domino-scene { transform: scale(0.9); }
+    .img-calculator { width: 95px; height: 95px; }
+    .img-brush { width: 95px; height: 95px; }
+    .img-pencil { width: 78px; height: 78px; }
+    .img-money { width: 80px; height: 80px; }
+
+    .product-body { padding: 16px; }
+    .product h2 { font-size: 16px; }
+    .product .desc { font-size: 12.5px; margin-bottom: 14px; }
+    .price { font-size: 18px; }
+    
+    /* Ajuste fino do botão no celular (Removido o max-width) */
+    .btn-buy-3d { font-size: 12px; padding: 11px 10px; gap: 4px; }
+    .btn-buy-3d .icon-3d { width: 18px; height: 18px; }
+    
+    #qrcode, #qrcode img, #qrcode canvas { width: 170px !important; height: 170px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="monitor" role="search" aria-label="Buscar produto pelo número">
+      <div class="monitor-screen">
+        <input id="numSearch" class="monitor-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+               placeholder="–" autocomplete="off" aria-label="Número do produto, de 1 a 8" />
+      </div>
+      <button type="button" class="monitor-btn" id="btnSearch">Buscar pelo número</button>
+      <button type="button" class="monitor-reset" id="btnReset" hidden>Ver todos os produtos</button>
+      <p class="monitor-msg" id="monitorMsg" aria-live="polite">Digite de 1 a 8</p>
+    </div>
+  </div>
+
+  <header>
+    <div class="badge">✨ Produtos Digitais</div>
+    <h1 data-text="Escolha o que você quer">Escolha o que você quer</h1>
+    <p>Pague via Pix (QR Code ou Copia e Cola) e envie o comprovante no WhatsApp</p>
+  </header>
+
+  <div class="products">
+
+    <!-- PRODUTO 1: XADREZ -->
+    <article class="product" data-num="1">
+      <div class="product-visual chess">
+        <span class="num-badge num-1">1</span>
+        <!-- Tabuleiro 3D via CSS com Peças Icons8 3D -->
+        <div class="chess-scene">
+          <div class="chess-board"></div>
+          <img src="https://img.icons8.com/3d-fluency/512/knight.png" alt="Cavalo" class="piece p-knight" />
+          <img src="https://img.icons8.com/3d-fluency/512/pawn.png" alt="Peão" class="piece p-pawn1" />
+          <img src="https://img.icons8.com/3d-fluency/512/pawn.png" alt="Torre" class="piece p-rook" />
+          <img src="https://img.icons8.com/3d-fluency/512/king.png" alt="Rei" class="piece p-queen" />
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-tag">Jogo</div>
+        <h2>Joguinho de Xadrez</h2>
+        <p class="desc">
+          Jogo de xadrez completo em HTML. Jogue no celular ou no computador, sem precisar instalar nada.
+        </p>
+        <div class="product-footer">
+          <div class="price">R$ 10<span>,00</span></div>
+          <button type="button" class="btn-buy-3d btn-chess-3d" onclick="openPixModal('Joguinho de Xadrez', 10.00)">
+            <span class="icon-3d" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+                <circle cx="14" cy="6.2" r="3.4" fill="#064e3b" stroke="#ecfdf5" stroke-width="1.3"/>
+                <path d="M10.2 10.8C10.2 9.8 11.8 9.4 14 9.4C16.2 9.4 17.8 9.8 17.8 10.8L16.5 13.2H11.5L10.2 10.8Z" fill="#065f46" stroke="#ecfdf5" stroke-width="1.2"/>
+                <path d="M11.6 13.2H16.4L18.2 20.5H9.8L11.6 13.2Z" fill="#047857" stroke="#ecfdf5" stroke-width="1.2"/>
+                <rect x="7.5" y="20.5" width="13" height="3.6" rx="1.6" fill="#022c22" stroke="#a7f3d0" stroke-width="1.2"/>
+              </svg>
+            </span>
+            <span>Pagar e Enviar Comprovante</span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+
+    <!-- PRODUTO 2: DAMAS -->
+    <article class="product" data-num="2">
+      <div class="product-visual checkers">
+        <span class="num-badge num-2">2</span>
+        <!-- Tabuleiro de damas 3D em CSS, com peças em CSS -->
+        <div class="checkers-scene">
+          <div class="checkers-board">
+            <div class="dp dp-red dp1"></div>
+            <div class="dp dp-dark dp2"></div>
+            <div class="dp dp-red dp3"></div>
+            <div class="dp dp-dark dp4"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-tag">Jogo</div>
+        <h2>Joguinho de Damas</h2>
+        <p class="desc">
+          Jogo de damas completo em HTML. Jogue contra o computador, sem precisar instalar nada.
+        </p>
+        <div class="product-footer">
+          <div class="price">R$ 10<span>,00</span></div>
+          <button type="button" class="btn-buy-3d btn-chess-3d" onclick="openPixModal('Joguinho de Damas', 10.00)">
+            <span class="icon-3d" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+                <circle cx="14" cy="6.2" r="3.4" fill="#064e3b" stroke="#ecfdf5" stroke-width="1.3"/>
+                <path d="M10.2 10.8C10.2 9.8 11.8 9.4 14 9.4C16.2 9.4 17.8 9.8 17.8 10.8L16.5 13.2H11.5L10.2 10.8Z" fill="#065f46" stroke="#ecfdf5" stroke-width="1.2"/>
+                <path d="M11.6 13.2H16.4L18.2 20.5H9.8L11.6 13.2Z" fill="#047857" stroke="#ecfdf5" stroke-width="1.2"/>
+                <rect x="7.5" y="20.5" width="13" height="3.6" rx="1.6" fill="#022c22" stroke="#a7f3d0" stroke-width="1.2"/>
+              </svg>
+            </span>
+            <span>Pagar e Enviar Comprovante</span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- PRODUTO 3: FIO QUENTE -->
+    <article class="product" data-num="3">
+      <div class="product-visual hotwire">
+        <span class="num-badge num-3">3</span>
+        <!-- Arame 3D + argola em CSS/SVG -->
+        <div class="hw-scene">
+          <div class="hw-base"></div>
+          <svg class="hw-wire" viewBox="0 0 190 160" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="hwMetal" x1="0" y1="0" x2="0" y2="160" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#f8fafc" />
+                <stop offset="0.35" stop-color="#cbd5e1" />
+                <stop offset="0.62" stop-color="#64748b" />
+                <stop offset="1" stop-color="#334155" />
+              </linearGradient>
+              <linearGradient id="hwShine" x1="0" y1="0" x2="0" y2="160" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <rect x="6" y="80" width="10" height="70" rx="4" fill="#1e293b" />
+            <rect x="174" y="40" width="10" height="110" rx="4" fill="#1e293b" />
+            <path d="M11 84 C 30 84 34 40 56 40 C 74 40 80 94 88 94 L112 94 C 120 94 126 36 148 36 C 162 36 168 44 179 44"
+                  stroke="url(#hwMetal)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M11 80 C 30 80 34 36 56 36 C 74 36 80 90 88 90 L112 90 C 120 90 126 32 148 32 C 162 32 168 40 179 40"
+                  stroke="url(#hwShine)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+          </svg>
+          <div class="hw-ring"></div>
+          <div class="hw-spark"></div>
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-tag">Jogo</div>
+        <h2>Joguinho de Fio Quente</h2>
+        <p class="desc">
+          Passe a argola pelo arame sem encostar. Se encostar, dá choque e perde — direto no navegador.
+        </p>
+        <div class="product-footer">
+          <div class="price">R$ 10<span>,00</span></div>
+          <button type="button" class="btn-buy-3d btn-game-3d btn-hotwire-3d" onclick="openPixModal('Joguinho de Fio Quente', 10.00)">
+            <span class="icon-3d" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+                <path d="M15.8 2.8 6.8 15.4h4.9L11 25.2l9.4-13.6h-5.1l0.5-8.8Z" fill="#7c2d12" stroke="#fff7ed" stroke-width="1.3" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>Pagar e Enviar Comprovante</span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- PRODUTO 4: RALI TRILHA -->
+    <article class="product" data-num="4">
+      <div class="product-visual rally">
+        <span class="num-badge num-4">4</span>
+        <!-- Trilha de terra 3D + carro Icons8 -->
+        <div class="rally-scene">
+          <svg class="rally-art" viewBox="0 0 420 172" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="rallyGround" x1="0" y1="64" x2="0" y2="172" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#8a5427" />
+                <stop offset="0.45" stop-color="#5d3416" />
+                <stop offset="1" stop-color="#2a1408" />
+              </linearGradient>
+              <linearGradient id="rallyRoad" x1="0" y1="70" x2="0" y2="172" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#41240f" />
+                <stop offset="0.45" stop-color="#5f3617" />
+                <stop offset="1" stop-color="#33200f" />
+              </linearGradient>
+            </defs>
+
+            <!-- serras ao fundo -->
+            <path d="M0 66 C 20 46 40 44 60 60 C 78 46 96 45 114 61 C 134 45 152 44 170 60 C 190 44 210 44 228 60 C 248 45 268 44 286 60 C 306 46 326 45 344 61 C 364 46 386 46 404 62 C 412 55 416 56 420 60 L420 78 L0 78 Z" fill="#2c150a" opacity="0.85" />
+
+            <!-- terreno de terra -->
+            <rect x="0" y="70" width="420" height="102" fill="url(#rallyGround)" />
+            <path d="M0 70 H420" stroke="#fbbf24" stroke-opacity="0.16" />
+
+            <!-- estrada -->
+            <path d="M202 70 L218 70 L262 172 L158 172 Z" fill="url(#rallyRoad)" />
+            <path d="M202 70 L158 172" stroke="#fbbf24" stroke-opacity="0.3" stroke-width="2" />
+            <path d="M218 70 L262 172" stroke="#fbbf24" stroke-opacity="0.3" stroke-width="2" />
+            <path d="M210 76 L210 168" stroke="#fbbf24" stroke-width="4" stroke-dasharray="12 16" stroke-linecap="round" opacity="0.85" />
+
+            <!-- marcos da trilha -->
+            <g fill="#f3e7cf">
+              <rect x="184" y="90" width="2.5" height="10" rx="1.2" />
+              <rect x="172" y="118" width="3.5" height="14" rx="1.6" />
+              <rect x="159" y="148" width="4.5" height="18" rx="2" />
+              <rect x="236" y="90" width="2.5" height="10" rx="1.2" />
+              <rect x="248" y="118" width="3.5" height="14" rx="1.6" />
+              <rect x="261" y="148" width="4.5" height="18" rx="2" />
+            </g>
+            <g fill="#f59e0b">
+              <rect x="184" y="90" width="2.5" height="3" rx="1.2" />
+              <rect x="172" y="118" width="3.5" height="4" rx="1.6" />
+              <rect x="159" y="148" width="4.5" height="5" rx="2" />
+              <rect x="236" y="90" width="2.5" height="3" rx="1.2" />
+              <rect x="248" y="118" width="3.5" height="4" rx="1.6" />
+              <rect x="261" y="148" width="4.5" height="5" rx="2" />
+            </g>
+
+            <!-- pedrinhas e tufos -->
+            <ellipse cx="70" cy="150" rx="6" ry="2.6" fill="#6b4423" opacity="0.8" />
+            <ellipse cx="340" cy="140" rx="7" ry="3" fill="#6b4423" opacity="0.75" />
+            <ellipse cx="120" cy="166" rx="4" ry="1.8" fill="#7a4a24" opacity="0.7" />
+            <ellipse cx="320" cy="166" rx="4.5" ry="2" fill="#7a4a24" opacity="0.7" />
+            <path d="M48 132 l3 -8 l2 8 Z M52 132 l4 -6 l1 6 Z" fill="#3f2410" opacity="0.9" />
+            <path d="M376 122 l3 -9 l2 9 Z M380 122 l4 -6 l1 6 Z" fill="#3f2410" opacity="0.9" />
+          </svg>
+          <div class="rally-dust rd1"></div>
+          <div class="rally-dust rd2"></div>
+          <div class="rally-dust rd3"></div>
+          <div class="rally-dust rd4"></div>
+          <div class="rally-shadow"></div>
+          <img src="https://img.icons8.com/3d-fluency/512/car.png" alt="Carro de rali 3D" class="rally-car" />
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-tag">Jogo</div>
+        <h2>Joguinho de Rali Trilha</h2>
+        <p class="desc">
+          Corrida de rali fora de estrada em HTML. Acelere pela trilha, desvie dos obstáculos e chegue ao fim.
+        </p>
+        <div class="product-footer">
+          <div class="price">R$ 10<span>,00</span></div>
+          <button type="button" class="btn-buy-3d btn-game-3d btn-rally-3d" onclick="openPixModal('Joguinho de Rali Trilha', 10.00)">
+            <span class="icon-3d" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+                <rect x="6.2" y="3.6" width="2.2" height="20.8" rx="1.1" fill="#1e3a8a" stroke="#dbeafe" stroke-width="1"/>
+                <rect x="8.6" y="4.6" width="13" height="9.8" rx="1.6" fill="#1d4ed8" stroke="#dbeafe" stroke-width="1.2"/>
+                <g clip-path="url(#flagClip)">
+                  <rect x="8.6" y="4.6" width="4.33" height="3.27" fill="#eff6ff"/>
+                  <rect x="17.27" y="4.6" width="4.33" height="3.27" fill="#eff6ff"/>
+                  <rect x="12.93" y="7.87" width="4.33" height="3.27" fill="#eff6ff"/>
+                  <rect x="8.6" y="11.13" width="4.33" height="3.27" fill="#eff6ff"/>
+                  <rect x="17.27" y="11.13" width="4.33" height="3.27" fill="#eff6ff"/>
+                </g>
+                <defs>
+                  <clipPath id="flagClip">
+                    <rect x="8.6" y="4.6" width="13" height="9.8" rx="1.6"/>
+                  </clipPath>
+                </defs>
+              </svg>
+            </span>
+            <span>Pagar e Enviar Comprovante</span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- PRODUTO 5: NAVE ESPACIAL -->
+    <article class="product" data-num="5">
+      <div class="product-visual space">
+        <span class="num-badge num-5">5</span>
+        <div class="space-stars"></div>
+        <!-- Nave 3D + tiros + inimigos -->
+        <div class="space-scene">
+          <img src="https://img.icons8.com/3d-fluency/512/space-fighter.png" alt="Nave espacial 3D" class="space-ship" />
+          <div class="space-bolt sb1"></div>
+          <div class="space-bolt sb2"></div>
+          <img src="https://img.icons8.com/3d-fluency/512/space-fighter.png" alt="" class="space-enemy en1" />
+          <img src="https://img.icons8.com/3d-fluency/512/space-fighter.png" alt="" class="space-enemy en2" />
+          <img src="https://img.icons8.com/3d-fluency/512/sparkles.png" alt="" class="space-hit ht1" />
+          <img src="https://img.icons8.com/3d-fluency/512/sparkles.png" alt="" class="space-hit ht2" />
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-tag">Jogo</div>
+        <h2>Joguinho de Nave Espacial</h2>
+        <p class="desc">
+          Nave espacial em HTML: destrua os inimigos no espaço, desvie dos tiros e sobreviva o máximo que puder.
+        </p>
+        <div class="product-footer">
+          <div class="price">R$ 10<span>,00</span></div>
+          <button type="button" class="btn-buy-3d btn-game-3d btn-space-3d" onclick="openPixModal('Joguinho de Nave Espacial', 10.00)">
+            <span class="icon-3d" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+                <path d="M14 2.6c3.9 3.2 5.7 7.4 5.7 11.4 0 2.2-.4 4.2-1.1 5.9H9.4c-.7-1.7-1.1-3.7-1.1-5.9 0-4 1.8-8.2 5.7-11.4Z" fill="#4c1d95" stroke="#ede9fe" stroke-width="1.2"/>
+                <circle cx="14" cy="10.4" r="2.5" fill="#a78bfa" stroke="#ede9fe" stroke-width="1"/>
+                <path d="M9.3 16.3 5.9 21.9l4.6-1.5Z" fill="#5b21b6" stroke="#ede9fe" stroke-width="1.1" stroke-linejoin="round"/>
+                <path d="M18.7 16.3 22.1 21.9l-4.6-1.5Z" fill="#5b21b6" stroke="#ede9fe" stroke-width="1.1" stroke-linejoin="round"/>
+                <path d="M11.9 20.9c.3 2.4 1.1 4.2 2.1 4.2s1.8-1.8 2.1-4.2" fill="#fbbf24" stroke="#fde68a" stroke-width="1"/>
+              </svg>
+            </span>
+            <span>Pagar e Enviar Comprovante</span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- PRODUTO 6: DOMINÓ -->
+    <article class="product" data-num="6">
+      <div class="product-visual domino">
+        <span class="num-badge num-6">6</span>
+        <!-- Peças de dominó 3D em CSS -->
+        <div class="domino-scene">
+          <div class="domino-table"></div>
+          <div class="dom-tile dt-left">
+            <div class="dom-half">
+              <span class="pip g1"></span><span class="pip g3"></span><span class="pip g7"></span>
+              <span class="pip g9"></span><span class="pip g4"></span><span class="pip g6"></span>
+            </div>
+            <div class="dom-half">
+              <span class="pip g1"></span><span class="pip g5"></span><span class="pip g9"></span>
+            </div>
+          </div>
+          <div class="dom-tile dt-right">
+            <div class="dom-half">
+              <span class="pip g1"></span><span class="pip g3"></span><span class="pip g7"></span><span class="pip g9"></span>
+            </div>
+            <div class="dom-half">
+              <span class="pip g3"></span><span class="pip g7"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-tag">Jogo</div>
+        <h2>Joguinho de Dominó</h2>
+        <p class="desc">
+          Dominó completo em HTML. Jogue contra o computador, sem precisar instalar nada.
+        </p>
+        <div class="product-footer">
+          <div class="price">R$ 10<span>,00</span></div>
+          <button type="button" class="btn-buy-3d btn-game-3d btn-domino-3d" onclick="openPixModal('Joguinho de Dominó', 10.00)">
+            <span class="icon-3d" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+                <rect x="7.4" y="3.6" width="13.2" height="20.8" rx="3" fill="#0e7490" stroke="#ecfeff" stroke-width="1.2"/>
+                <line x1="8.6" y1="14" x2="19.4" y2="14" stroke="#ecfeff" stroke-width="1.1" stroke-linecap="round"/>
+                <circle cx="11.2" cy="8.7" r="1.55" fill="#ecfeff"/>
+                <circle cx="16.8" cy="8.7" r="1.55" fill="#ecfeff"/>
+                <circle cx="14" cy="18.2" r="1.55" fill="#ecfeff"/>
+                <circle cx="11.2" cy="21.4" r="1.55" fill="#a5f3fc"/>
+                <circle cx="16.8" cy="21.4" r="1.55" fill="#a5f3fc"/>
+              </svg>
+            </span>
+            <span>Pagar e Enviar Comprovante</span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- PRODUTO 7: CALCULADORA -->
+    <article class="product" data-num="7">
+      <div class="product-visual calc">
+        <span class="num-badge num-7">7</span>
+        <!-- Grupo de Imagens 3D: Calculadora + Saquinho de Dinheiro -->
+        <div class="img-calc-group">
+          <img src="https://img.icons8.com/3d-fluency/512/calculator.png" alt="Calculadora 3D" class="img-calculator" />
+          <img src="https://img.icons8.com/3d-fluency/512/money-bag.png" alt="Saco de Dinheiro 3D" class="img-money" />
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-tag">Ferramenta</div>
+        <h2>Calculadora de Juros Compostos</h2>
+        <p class="desc">
+          Simule investimentos com aportes, taxa e período. Gráfico + tabela completa. Funciona no celular.
+        </p>
+        <div class="product-footer">
+          <div class="price">R$ 5<span>,00</span></div>
+          <button type="button" class="btn-buy-3d btn-calc-3d" onclick="openPixModal('Calculadora de Juros Compostos', 5.00)">
+            <span class="icon-3d" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+                <rect x="6" y="3.5" width="16" height="21" rx="3.2" fill="#451a03" stroke="#fef3c7" stroke-width="1.3"/>
+                <rect x="8.5" y="6" width="11" height="4.5" rx="1.2" fill="#fef08a"/>
+                <circle cx="9.8" cy="14" r="1.4" fill="#fbbf24"/>
+                <circle cx="14" cy="14" r="1.4" fill="#fbbf24"/>
+                <circle cx="18.2" cy="14" r="1.4" fill="#34d399"/>
+                <circle cx="9.8" cy="17.8" r="1.4" fill="#fbbf24"/>
+                <circle cx="14" cy="17.8" r="1.4" fill="#fbbf24"/>
+                <rect x="16.8" y="16.4" width="2.8" height="5.2" rx="1.1" fill="#22c55e"/>
+                <circle cx="9.8" cy="21.4" r="1.4" fill="#fbbf24"/>
+                <circle cx="14" cy="21.4" r="1.4" fill="#fbbf24"/>
+              </svg>
+            </span>
+            <span>Pagar e Enviar Comprovante</span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- PRODUTO 8: DESENHO -->
+    <article class="product" data-num="8">
+      <div class="product-visual paint">
+        <span class="num-badge num-8">8</span>
+        <!-- Grupo de Imagens 3D: Pincel + Lápis -->
+        <div class="img-paint-group">
+          <img src="https://img.icons8.com/3d-fluency/512/paint-brush.png" alt="Pincel 3D" class="img-brush" />
+          <img src="https://img.icons8.com/3d-fluency/512/pencil.png" alt="Lápis 3D" class="img-pencil" />
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-tag">Ferramenta</div>
+        <h2>Quadro de Desenho Infantil</h2>
+        <p class="desc">
+          Quadro de pintar estilo Paint, feito para crianças. Cores, pincéis e borracha — tudo direto no navegador.
+        </p>
+        <div class="product-footer">
+          <div class="price">R$ 10<span>,00</span></div>
+          <button type="button" class="btn-buy-3d btn-paint-3d" onclick="openPixModal('Quadro de Desenho Infantil', 10.00)">
+            <span class="icon-3d" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+                <path d="M14 4C8 4 4 8.5 4 14S7.5 24 12.5 24c1.8 0 2.5-1.2 2.5-2.5 0-1.5-1.2-2-1.2-3.2 0-1.2 1-2.3 2.7-2.3h2.6C21.6 16 24 13 24 9.8 24 6.2 19.5 4 14 4Z" fill="#831843" stroke="#fdf2f8" stroke-width="1.3"/>
+                <circle cx="9.5" cy="10" r="1.6" fill="#f472b6"/>
+                <circle cx="14.5" cy="7.6" r="1.6" fill="#fbbf24"/>
+                <circle cx="19.4" cy="9.8" r="1.6" fill="#34d399"/>
+              </svg>
+            </span>
+            <span>Pagar e Enviar Comprovante</span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="note">
+    Após o pagamento via Pix, clique em enviar comprovante no WhatsApp.<br>
+    <strong>Entrega rápida do arquivo HTML e suporte incluso.</strong>
+  </p>
+
+</div>
+
+<!-- MODAL DE PAGAMENTO PIX -->
+<div class="modal-backdrop" id="pixModal" onclick="handleBackdropClick(event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" onclick="closePixModal()" aria-label="Fechar">✕</button>
+    <div class="modal-badge">💠 Pagamento Instantâneo via Pix</div>
+    <h3 id="modalTitle">Produto</h3>
+    <div class="modal-price" id="modalPrice">R$ 0,00</div>
+
+    <div class="qr-box">
+      <div id="qrcode"></div>
+      <div class="qr-hint">Opção 1: Escaneie o QR Code com o app do seu banco</div>
+    </div>
+
+    <label class="pix-copy-label" for="pixPayloadInput">Opção 2: Pix Copia e Cola (já vai com o valor exato)</label>
+    <div class="pix-code-row">
+      <input type="text" id="pixPayloadInput" class="pix-code-input" readonly onclick="this.select()" />
+      <button type="button" id="btnCopyPix" class="btn-copy" onclick="copyPixCode()">Copiar</button>
+    </div>
+
+    <a id="btnSendProof" class="btn-wa-proof" href="#" target="_blank" rel="noopener">
+      <span>💬</span> Já paguei — Enviar comprovante
+    </a>
+    <p class="modal-footer-tip">
+      Ao abrir o WhatsApp com o nome e valor do produto, basta anexar o comprovante do Pix para receber seu arquivo.
+    </p>
+  </div>
+</div>
+
+<script>
+  const PIX_CONFIG = {
+    key: "fe552d55-0ab6-4c68-908c-b907af61cd00",
+    name: "HERMES JUNEO DE JESUS FER",
+    city: "MONTES CLAROS",
+    whatsapp: "5538984107709"
+  };
+
+  let qrInstance = null;
+
+  function emvField(id, value) {
+    const str = String(value);
+    const len = str.length.toString().padStart(2, "0");
+    return id + len + str;
+  }
+
+  function crc16CCITT(payload) {
+    let crc = 0xFFFF;
+    for (let i = 0; i < payload.length; i++) {
+      crc ^= payload.charCodeAt(i) << 8;
+      for (let j = 0; j < 8; j++) {
+        if ((crc & 0x8000) !== 0) {
+          crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+        } else {
+          crc = (crc << 1) & 0xFFFF;
+        }
+      }
+    }
+    return crc.toString(16).toUpperCase().padStart(4, "0");
+  }
+
+  function generatePixPayload(amount) {
+    const merchantAccount =
+      emvField("00", "br.gov.bcb.pix") +
+      emvField("01", PIX_CONFIG.key);
+
+    const amountStr = Number(amount).toFixed(2);
+    const additionalData = emvField("05", "***");
+
+    const rawPayload =
+      emvField("00", "01") +
+      emvField("26", merchantAccount) +
+      emvField("52", "0000") +
+      emvField("53", "986") +
+      emvField("54", amountStr) +
+      emvField("58", "BR") +
+      emvField("59", PIX_CONFIG.name.slice(0, 25)) +
+      emvField("60", PIX_CONFIG.city.slice(0, 15)) +
+      emvField("62", additionalData) +
+      "6304";
+
+    return rawPayload + crc16CCITT(rawPayload);
+  }
+
+  function formatBRL(value) {
+    return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  }
+
+  function renderQRCode(pixCode) {
+    const container = document.getElementById("qrcode");
+    container.innerHTML = "";
+    if (typeof QRCode !== "undefined") {
+      qrInstance = new QRCode(container, {
+        text: pixCode,
+        width: 190,
+        height: 190,
+        colorDark: "#0f172a",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } else {
+      container.innerHTML = '<span style="color:#475569;font-size:12px;text-align:center;padding:8px;">Use o Pix Copia e Cola abaixo</span>';
+    }
+  }
+
+  function openPixModal(productName, price) {
+    const formattedPrice = formatBRL(price);
+    const pixCode = generatePixPayload(price);
+
+    document.getElementById("modalTitle").textContent = productName;
+    document.getElementById("modalPrice").textContent = formattedPrice;
+    document.getElementById("pixPayloadInput").value = pixCode;
+    renderQRCode(pixCode);
+
+    const copyBtn = document.getElementById("btnCopyPix");
+    copyBtn.textContent = "Copiar";
+    copyBtn.classList.remove("copied");
+
+    const message = `Olá! Acabei de fazer o Pix de *${formattedPrice}* referente ao produto *${productName}*. Segue o comprovante:`;
+    const waUrl = `https://wa.me/${PIX_CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
+    document.getElementById("btnSendProof").href = waUrl;
+
+    document.getElementById("pixModal").classList.add("open");
+  }
+
+  function closePixModal() {
+    document.getElementById("pixModal").classList.remove("open");
+  }
+
+  function handleBackdropClick(event) {
+    if (event.target.id === "pixModal") {
+      closePixModal();
+    }
+  }
+
+  function copyPixCode() {
+    const input = document.getElementById("pixPayloadInput");
+    const btn = document.getElementById("btnCopyPix");
+    input.select();
+    input.setSelectionRange(0, 99999);
+
+    const onCopied = () => {
+      btn.textContent = "Copiado!";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = "Copiar";
+        btn.classList.remove("copied");
+      }, 2500);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(input.value).then(onCopied).catch(() => {
+        document.execCommand("copy");
+        onCopied();
+      });
+    } else {
+      document.execCommand("copy");
+      onCopied();
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closePixModal();
+  });
+
+  /* ===== Busca por número (monitorzinho) ===== */
+  (function () {
+    const input = document.getElementById("numSearch");
+    const btnSearch = document.getElementById("btnSearch");
+    const btnReset = document.getElementById("btnReset");
+    const msg = document.getElementById("monitorMsg");
+    const list = document.querySelector(".products");
+    const cards = Array.from(document.querySelectorAll(".product"));
+
+    function setMsg(text, warn) {
+      msg.textContent = text;
+      msg.classList.toggle("warn", !!warn);
+    }
+
+    function showAll(scrollTop) {
+      cards.forEach((c) => c.classList.remove("is-hidden"));
+      list.classList.remove("only-one");
+      btnReset.hidden = true;
+      input.value = "";
+      setMsg("Digite de 1 a 8", false);
+      if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showNumber(num) {
+      const card = cards.find((c) => c.dataset.num === num);
+      if (!card) {
+        cards.forEach((c) => c.classList.remove("is-hidden"));
+        list.classList.remove("only-one");
+        btnReset.hidden = true;
+        setMsg("Número " + num + " não existe. Use 1 a 8.", true);
+        return;
+      }
+      cards.forEach((c) => c.classList.toggle("is-hidden", c !== card));
+      list.classList.add("only-one");
+      btnReset.hidden = false;
+      setMsg("Mostrando " + num + " — " + card.querySelector("h2").textContent, false);
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    input.addEventListener("input", function () {
+      const digits = this.value.replace(/\D/g, "").slice(0, 1);
+      this.value = digits;
+      if (!digits) {
+        showAll(false);
+        return;
+      }
+      showNumber(digits);
+    });
+
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const digits = this.value.replace(/\D/g, "");
+        if (digits) showNumber(digits);
+        else setMsg("Digite um número de 1 a 8.", true);
+      }
+    });
+
+    btnSearch.addEventListener("click", function () {
+      const digits = input.value.replace(/\D/g, "");
+      if (!digits) {
+        setMsg("Digite um número de 1 a 8.", true);
+        input.focus();
+        return;
+      }
+      showNumber(digits);
+    });
+
+    btnReset.addEventListener("click", function () {
+      showAll(true);
+    });
+  })();
+</script>
+</body>
+</html>
