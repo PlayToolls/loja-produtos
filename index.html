@@ -152,7 +152,18 @@
     box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7);
   }
 
-  /* Área da Imagem 3D */
+  /* Pacotão em destaque (topo da loja) */
+.product.featured { grid-column: 1 / -1; border: 2px solid rgba(250, 204, 21, 0.65); box-shadow: 0 0 28px rgba(250, 204, 21, 0.22); }
+.product-visual.bundle { background: radial-gradient(circle at 50% 120%, #713f12 0%, #1c1005 80%); }
+.product-visual.bundle::before { content: ""; position: absolute; width: 220px; height: 220px; background: #facc15; border-radius: 50%; filter: blur(60px); opacity: 0.38; z-index: 0; bottom: -30px; }
+.bundle-badge { position: absolute; top: 12px; left: 12px; z-index: 6; background: linear-gradient(180deg, #fde047, #f59e0b); color: #451a03; font-size: 11px; font-weight: 900; letter-spacing: 0.5px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.65); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.8); transform: rotate(-3deg); pointer-events: none; }
+.bundle-scene { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 0 12px; }
+.bundle-scene img { width: 92px; height: 92px; object-fit: contain; filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.6)); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.product:hover .bundle-scene img { transform: translateY(-6px) rotate(-2deg); }
+.product.featured .price { font-size: 26px; }
+@media (max-width: 600px) { .bundle-scene img { width: 62px; height: 62px; } .product.featured .price { font-size: 22px; } }
+
+/* Área da Imagem 3D */
   .product-visual {
     height: 180px;
     display: flex;
@@ -1581,11 +1592,11 @@
     <div class="monitor" role="search" aria-label="Buscar produto pelo número">
       <div class="monitor-screen">
         <input id="numSearch" class="monitor-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
-               placeholder="–" autocomplete="off" aria-label="Número do produto, de 1 a 8" />
+               placeholder="–" autocomplete="off" aria-label="Número do produto avulso, de 1 a 8. O pacotão em destaque não tem número" />
       </div>
       <button type="button" class="monitor-btn" id="btnSearch">Buscar pelo número</button>
       <button type="button" class="monitor-reset" id="btnReset" hidden>Ver todos os produtos</button>
-      <p class="monitor-msg" id="monitorMsg" aria-live="polite">Digite de 1 a 8</p>
+      <p class="monitor-msg" id="monitorMsg" aria-live="polite">⭐ Pacotão no topo! Avulsos: digite de 1 a 8</p>
     </div>
   </div>
 
@@ -1598,7 +1609,32 @@
 
   <div class="products">
 
-    <!-- PRODUTO 1: XADREZ -->
+    <!-- DESTAQUE: PACOTÃO COMPLETO -->
+<article class="product featured">
+  <div class="product-visual bundle">
+    <span class="bundle-badge">⭐ MAIS VENDIDO</span>
+    <div class="bundle-scene">
+      <img src="https://img.icons8.com/3d-fluency/512/knight.png" alt="Xadrez">
+      <img src="https://img.icons8.com/3d-fluency/512/car.png" alt="Rally da Trilha">
+      <img src="https://img.icons8.com/3d-fluency/512/space-fighter.png" alt="Galaxy Strike">
+      <img src="https://img.icons8.com/3d-fluency/512/paint-brush.png" alt="Colorir">
+    </div>
+  </div>
+  <div class="product-body">
+    <div class="product-tag">🔥 Pacotão completo</div>
+    <h2>PACOTÃO COMPLETO DE JOGOS - PC + CELULAR</h2>
+    <p class="desc">🎮 Mais de 30 jogos e desafios em um pacote só! 📱💻 Funciona no celular e no computador. ⚡ Não precisa instalar nada: abriu, jogou. São 3 catálogos de jogos + 7 jogos completos: mini jogos para celular e computador, clássicos estilo fliperama, Rally da Trilha, Galaxy Strike, Xadrez, Dominó, Damas, Fio Quente e Colorir. 🚀 Entrega na hora após o pagamento.</p>
+    <div class="product-footer">
+      <div class="price">R$ 19<span>,90</span></div>
+      <button type="button" class="btn-buy-3d btn-calc-3d" onclick="openPixModal('PACOTÃO COMPLETO DE JOGOS - PC + CELULAR', 19.90, 'Olá! Quero comprar o PACOTÃO COMPLETO DE JOGOS (PC + celular) por R$ 19,90. Segue o comprovante do Pix.')">
+        <span class="icon-3d"><svg viewBox="0 0 28 28" width="18" height="18" aria-hidden="true"><path d="M15.5 2 L6 15 h5 l-1.5 11 L19 12 h-5.5 Z" fill="#fde047" stroke="#451a03" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+        <span>Pagar e Enviar Comprovante</span>
+      </button>
+    </div>
+  </div>
+</article>
+
+<!-- PRODUTO 1: XADREZ -->
     <article class="product" data-num="1">
       <div class="product-visual chess">
         <span class="num-badge num-1">1</span>
@@ -2099,7 +2135,7 @@
     }
   }
 
-  function openPixModal(productName, price) {
+  function openPixModal(productName, price, waMessage) {
     const formattedPrice = formatBRL(price);
     const pixCode = generatePixPayload(price);
 
@@ -2112,7 +2148,7 @@
     copyBtn.textContent = "Copiar";
     copyBtn.classList.remove("copied");
 
-    const message = `Olá! Acabei de fazer o Pix de *${formattedPrice}* referente ao produto *${productName}*. Segue o comprovante:`;
+    const message = waMessage || `Olá! Acabei de fazer o Pix de *${formattedPrice}* referente ao produto *${productName}*. Segue o comprovante:`;
     const waUrl = `https://wa.me/${PIX_CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
     document.getElementById("btnSendProof").href = waUrl;
 
@@ -2178,7 +2214,7 @@
       list.classList.remove("only-one");
       btnReset.hidden = true;
       input.value = "";
-      setMsg("Digite de 1 a 8", false);
+      setMsg("⭐ Pacotão no topo! Avulsos: digite de 1 a 8", false);
       if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
