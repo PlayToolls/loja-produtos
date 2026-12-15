@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PlayTools — Pacotão de Jogos para PC e Celular</title>
-<meta name="description" content="Pacotão completo com mais de 30 jogos e desafios para PC e celular, sem instalar nada. Pague via Pix, envie o comprovante no WhatsApp e receba na hora. Jogos avulsos a partir de R$ 5,00.">
+<meta name="description" content="Pacotão completo com mais de 30 jogos e desafios para PC e celular, sem instalar nada, agora com o jogo premium Reino em Defesa. Pague via Pix, envie o comprovante no WhatsApp e receba na hora. Jogos avulsos a partir de R$ 5,00.">
 <meta name="theme-color" content="#06231a">
 <link rel="icon" type="image/jpeg" href="playtools-logo.jpg">
 <link rel="apple-touch-icon" href="playtools-logo.jpg">
@@ -90,6 +90,12 @@ section{padding:48px 0}
 .price span{font-size:14px;font-weight:800}
 .btn-buy-small{flex:1;min-height:54px;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(180deg,var(--green-700),var(--green-900));color:#fff;font-size:15.5px;font-weight:800;box-shadow:0 10px 20px rgba(6,35,26,.25);transition:transform .15s ease}
 .btn-buy-small:hover{transform:translateY(-2px)}
+.product.premium{border:2px solid var(--gold);box-shadow:0 14px 34px rgba(212,175,55,.3)}
+.product.premium .product-visual{background:radial-gradient(420px 220px at 50% 0,rgba(242,201,76,.6),transparent 65%),linear-gradient(160deg,#7a5b12,var(--green-950))}
+.product-tag.premium-tag{background:linear-gradient(180deg,var(--gold-light),var(--gold));color:#2e2103}
+.product.premium .price{color:var(--gold-dark);font-size:26px}
+.btn-buy-small.btn-premium{background:linear-gradient(180deg,#ffe082,var(--gold-light) 45%,var(--gold));color:#2e2103;box-shadow:0 10px 22px rgba(212,175,55,.4)}
+.include-item.premium{border-color:var(--gold);background:rgba(212,175,55,.16)}
 .faq-list{max-width:760px;margin:0 auto;display:grid;gap:12px}
 details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:4px 20px}
 summary{cursor:pointer;font-weight:800;color:var(--green-900);font-size:16.5px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
@@ -136,7 +142,7 @@ footer .brand{justify-content:center;margin-bottom:10px}
       <img class="hero-logo" src="playtools-logo.jpg" alt="PlayTools — jogos e ferramentas digitais">
       <span class="badge">⭐ Mais vendido</span>
       <h1>Pacotão Completo de Jogos <span class="gold">para PC e Celular</span></h1>
-      <p class="hero-sub">🎮 Mais de 30 jogos e desafios em um pacote só! Funciona no celular e no computador, <strong>sem instalar nada</strong>: abriu, jogou.</p>
+      <p class="hero-sub">🎮 Mais de 30 jogos e desafios em um pacote só! Funciona no celular e no computador, <strong>sem instalar nada</strong>: abriu, jogou. Agora também inclui o jogo premium 🏰 <strong>Reino em Defesa</strong>!</p>
       <p class="hero-price">Pacote completo por<strong>R$ 19,90</strong></p>
       <button type="button" class="btn-buy" onclick="openPixModal('PACOTÃO COMPLETO DE JOGOS - PC + CELULAR', 19.90, 'Olá! Quero comprar o PACOTÃO COMPLETO DE JOGOS (PC + celular) por R$ 19,90. Segue o comprovante do Pix.')">⚡ Pagar e Enviar Comprovante</button>
       <p class="hero-note"><b>Pix</b> (QR Code ou Copia e Cola) • <b>Entrega na hora</b> após o pagamento • Suporte no <b>WhatsApp</b></p>
@@ -162,10 +168,11 @@ footer .brand{justify-content:center;margin-bottom:10px}
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">O que vem no pacotão</p>
-        <h2>3 catálogos + 7 jogos completos</h2>
-        <p>Mais de 30 jogos e desafios reunidos em um único pacote.</p>
+        <h2>3 catálogos + 7 jogos completos + bônus premium</h2>
+        <p>Mais de 30 jogos e desafios reunidos em um único pacote, agora com o jogo premium Reino em Defesa de bônus.</p>
       </div>
       <div class="include-grid">
+        <div class="include-item premium"><span class="check">⭐</span><div><h3>Reino em Defesa — bônus premium</h3><p>Defenda o castelo em 20 ondas contra goblins, orcs, morcegos, trolls e chefões, com 4 tipos de torre.</p></div></div>
         <div class="include-item"><span class="check">✓</span><div><h3>Catálogo de mini jogos para celular</h3><p>Jogos rápidos para jogar de qualquer lugar.</p></div></div>
         <div class="include-item"><span class="check">✓</span><div><h3>Catálogo de mini jogos para computador</h3><p>Mini jogos para aproveitar na tela do PC.</p></div></div>
         <div class="include-item"><span class="check">✓</span><div><h3>JR. Jogos clássicos</h3><p>Clássicos estilo fliperama para matar a saudade.</p></div></div>
@@ -199,20 +206,24 @@ footer .brand{justify-content:center;margin-bottom:10px}
       <div class="section-head">
         <p class="kicker">Prefere um só?</p>
         <h2>Jogos e ferramentas avulsos</h2>
-        <p>Cada produto avulso custa R$ 5,00. Use o número do produto para encontrá-lo rapidinho.</p>
+        <p>Jogos avulsos a partir de R$ 5,00 — e o novo Reino em Defesa (Nº 9) por R$ 9,90. Use o número do produto para encontrá-lo rapidinho.</p>
       </div>
 
       <form class="search-box" id="searchForm">
         <label for="numSearch">Buscar produto pelo número</label>
         <div class="search-row">
-          <input id="numSearch" type="text" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="1–8" aria-label="Número do produto avulso, de 1 a 8">
+          <input id="numSearch" type="text" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="1–9" aria-label="Número do produto avulso, de 1 a 9">
           <button class="btn-search" id="btnSearch" type="submit">Buscar</button>
         </div>
-        <p class="search-msg" id="monitorMsg">Digite de 1 a 8</p>
+        <p class="search-msg" id="monitorMsg">Digite de 1 a 9</p>
         <button class="btn-reset" id="btnReset" type="button" style="display:none">Ver todos os produtos</button>
       </form>
 
       <div class="products" id="productsList">
+        <article class="product premium" data-num="9">
+          <div class="product-visual"><span class="num-badge">9</span><span class="glyph" aria-hidden="true">🏰</span></div>
+          <div class="product-body"><span class="product-tag premium-tag">⭐ Premium • Novo</span><h3>Reino em Defesa</h3><p class="desc">🏰 Defenda o castelo em 20 ondas contra goblins, orcs, morcegos, trolls e chefões! Construa 4 tipos de torre, evolua suas defesas e sobreviva. Sem instalar: abriu, jogou, no celular e no computador.</p><div class="product-footer"><div class="price">R$ 9<span>,90</span></div><button type="button" class="btn-buy-small btn-premium" onclick="openPixModal('Nº 9 - Reino em Defesa', 9.90, 'Olá! Quero comprar o produto Nº 9 - Reino em Defesa por R$ 9,90. Segue o comprovante do Pix.')">Pagar e Enviar Comprovante</button></div></div>
+        </article>
         <article class="product" data-num="1">
           <div class="product-visual"><span class="num-badge">1</span><img src="https://img.icons8.com/3d-fluency/512/knight.png" alt="Cavalo de xadrez"></div>
           <div class="product-body"><span class="product-tag">Jogo</span><h3>Joguinho de Xadrez</h3><p class="desc">Jogo de xadrez completo em HTML. Jogue no celular ou no computador, sem precisar instalar nada.</p><div class="product-footer"><div class="price">R$ 5<span>,00</span></div><button type="button" class="btn-buy-small" onclick="openPixModal('Joguinho de Xadrez', 5.00)">Pagar e Enviar Comprovante</button></div></div>
@@ -268,7 +279,7 @@ footer .brand{justify-content:center;margin-bottom:10px}
     <div class="wrap">
       <span class="badge">⭐ Mais vendido</span>
       <h2 style="margin-top:16px">Pronto para jogar mais de 30 jogos?</h2>
-      <p>Pacotão completo para PC e celular, sem instalar nada, por <strong style="color:var(--gold-light)">R$ 19,90</strong> no Pix.</p>
+      <p>Pacotão completo para PC e celular, sem instalar nada, agora com o jogo premium Reino em Defesa, por <strong style="color:var(--gold-light)">R$ 19,90</strong> no Pix.</p>
       <button type="button" class="btn-buy" style="margin-top:20px" onclick="openPixModal('PACOTÃO COMPLETO DE JOGOS - PC + CELULAR', 19.90, 'Olá! Quero comprar o PACOTÃO COMPLETO DE JOGOS (PC + celular) por R$ 19,90. Segue o comprovante do Pix.')">⚡ Quero o pacotão por R$ 19,90</button>
       <p class="hero-note">Entrega na hora após o pagamento • Suporte no WhatsApp</p>
     </div>
@@ -428,7 +439,7 @@ document.getElementById("btnCopyPix").addEventListener("click", async function (
   function showNumber(num) {
     const card = cards.find(function (c) { return c.dataset.num === num; });
     if (!card) {
-      setMsg("Produto não encontrado. Digite um número de 1 a 8.", true);
+      setMsg("Produto não encontrado. Digite um número de 1 a 9.", true);
       return;
     }
     cards.forEach(function (c) { c.classList.toggle("is-hidden", c !== card); });
@@ -443,7 +454,7 @@ document.getElementById("btnCopyPix").addEventListener("click", async function (
     list.classList.remove("only-one");
     btnReset.style.display = "none";
     input.value = "";
-    setMsg("Digite de 1 a 8", false);
+    setMsg("Digite de 1 a 9", false);
   }
 
   input.addEventListener("input", function () {
@@ -454,7 +465,7 @@ document.getElementById("btnCopyPix").addEventListener("click", async function (
     e.preventDefault();
     const num = input.value.trim();
     if (!num) {
-      setMsg("Digite um número de 1 a 8.", true);
+      setMsg("Digite um número de 1 a 9.", true);
       input.focus();
       return;
     }
